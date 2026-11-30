@@ -4083,8 +4083,10 @@ function updateLevel3(dt) {
   for (const g of L3.glows) g.s.material.opacity = g.base * (0.75 + 0.25 * Math.sin(t * 1.3 + g.ph));
   // superpower timers + pee/dig effects on the model
   L3.peeCd -= dt; L3.digCd -= dt;
+  // lifted hind leg while peeing; eases back down afterwards
+  vivvi.legs[3].rotation.z = L3.peeT > 0 ? 1.1 : lerp(vivvi.legs[3].rotation.z, 0, Math.min(1, dt * 10));
   if (L3.peeT > 0) {
-    L3.peeT -= dt; vivvi.legs[3].rotation.z = 1.1;
+    L3.peeT -= dt;
     const dir = new V3(Math.sin(P.face), 0, Math.cos(P.face));
     for (let k = 0; k < 3; k++) fxGlow.spawn(P.p.clone().add(new V3(dir.x * 0.05 + 0.04 * Math.cos(P.face), 0.18, dir.z * 0.05 - 0.04 * Math.sin(P.face))), dir.clone().multiplyScalar(rand(1.8, 2.6)).setY(rand(1.2, 1.8)), 0xf2d43a, 0.04, 0.45, 9);
   }
@@ -4178,7 +4180,7 @@ updateHUD();
 requestAnimationFrame(frame);
 // "Försök igen" on level 3 reloads with #bana3: go straight to the character select
 try { if (location.hash === '#bana3') { $('menu').hidden = true; showCharSelect(); } } catch (e) {}
-window.__vivvi = { sim: (secs) => { for (let i = 0; i < Math.round(secs * 30); i++) step(1 / 30, 1 / 30); }, L2, L3, startLevel2, startLevel3, startBoss3, CHARS, startBoss2, barkBird, doBark, doBite, cols, P, game, enemies, cheeses, teleport: (x, y, z) => P.body.p.set(x, y, z), setYaw: (y, p, d) => { yaw = y; if (p !== undefined) pitch = p; if (d) camDist = d; }, start: () => $('playBtn').click(), get boss() { return boss; }, openGate, killGround: () => enemies.filter(e => e.floor === 0 && e.alive).forEach(e => e.die()) };
+window.__vivvi = { get hero() { return vivvi; }, sim: (secs) => { for (let i = 0; i < Math.round(secs * 30); i++) step(1 / 30, 1 / 30); }, L2, L3, startLevel2, startLevel3, startBoss3, CHARS, startBoss2, barkBird, doBark, doBite, cols, P, game, enemies, cheeses, teleport: (x, y, z) => P.body.p.set(x, y, z), setYaw: (y, p, d) => { yaw = y; if (p !== undefined) pitch = p; if (d) camDist = d; }, start: () => $('playBtn').click(), get boss() { return boss; }, openGate, killGround: () => enemies.filter(e => e.floor === 0 && e.alive).forEach(e => e.die()) };
 </script>
 
 </body></html>
