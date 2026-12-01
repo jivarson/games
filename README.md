@@ -7,3 +7,11 @@ Små spel byggda med Claude Code.
 Ett 3D-äventyr i webbläsaren (Three.js). Den elaka veterinären Doktor Spruta har tagit Pluto, och den modiga pomeranianen Vivvi måste bita, skälla och sniffa sig fram för att rädda honom. Bana 1: Huset. Bana 2: Trädgården.
 
 Spela: öppna `vivvi-raddar-pluto/index.html` i en webbläsare (kräver internet för Three.js och typsnitt från CDN). Styrs med tangentbord och mus, eller med pekskärm på mobil.
+
+## Ninjago
+
+Ett 3D-fightingspel i tredjeperson (Three.js) mot datorstyrda motståndare. På bana 1 är du den svarta ninjan med katana och slåss mot den vita ninjan i en djungelarena omgiven av bambustaket. Från bana 2 väljer du kämpe (ninja, samuraj, kung fu-munk eller robot) och möter en slumpad motståndare på en slumpad arena: djungel, tempelgård, bergstopp, vulkan, neonstad eller strand, var och en med egen musik. Bäst av tre ronder vinner banan, bottarna blir svårare för varje bana och rekordet för flest vunna banor i rad sparas.
+
+Styrning med tangentbord: WASD gå, Shift spring, J slag (tryck tre gånger för kombo), K tungt slag, L block (håll in), mellanslag hopp (två gånger för volt), Q/E rulla, dra med musen för att vrida kameran, Esc paus, M musik av/på. På mobil finns joystick och knappar.
+
+Spela: öppna `ninjago/index.html` i en webbläsare (kräver internet för Three.js och typsnitt från CDN).
