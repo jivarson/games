@@ -85,6 +85,7 @@ button.big:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #tbPause{position:absolute;top:calc(112px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:12px;border:0;background:var(--panel);color:var(--cream);font-family:var(--display);font-weight:700;font-size:16px}
 #tbSp1{width:58px;height:58px;right:calc(196px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:13px;background:#3f6fb0}
 #tbSp2{width:58px;height:58px;right:calc(262px + env(safe-area-inset-right,0px));bottom:calc(104px + env(safe-area-inset-bottom,0px));font-size:13px;background:#6b4a2a}
+#tbAct{width:62px;height:62px;right:calc(268px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:12px;background:#2f7d5a}
 #stamina{gap:8px;font-family:var(--display);font-weight:700;font-size:14px}
 #stamina .track{width:110px;height:12px;border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden;border:1px solid #ffffff33}
 #stamFill{height:100%;width:100%;background:linear-gradient(90deg,#ffd23f,#7ee08a);transition:width .08s}
@@ -131,6 +132,7 @@ body.touch #objective{font-size:13px;max-width:min(320px,42vw)}
     <div class="ab" id="abSleep" hidden><div class="cd"></div><div class="ic">Sov</div><div class="key">C</div></div>
     <div class="ab" id="abSp1" hidden><div class="cd"></div><div class="ic">Kissa</div><div class="key">R</div></div>
     <div class="ab" id="abSp2" hidden><div class="cd"></div><div class="ic">Gräv</div><div class="key">G</div></div>
+    <div class="ab" id="abAct" hidden><div class="cd"></div><div class="ic">Rid/Åk</div><div class="key">X</div></div>
     <div class="ab ready" id="abJump"><div class="cd"></div><div class="ic">Hoppa</div><div class="key">Mellanslag</div></div>
   </div>
 </div>
@@ -141,6 +143,7 @@ body.touch #objective{font-size:13px;max-width:min(320px,42vw)}
   <button class="tb" id="tbSleep" hidden>Sov</button>
   <button class="tb" id="tbSp1" hidden>Kissa</button>
   <button class="tb" id="tbSp2" hidden>Gräv</button>
+  <button class="tb" id="tbAct" hidden>Sitt upp</button>
   <button class="tb" id="tbSniff">Sniffa</button>
   <button class="tb" id="tbBark">Skäll</button>
   <button class="tb" id="tbBite">Bit</button>
@@ -150,7 +153,7 @@ body.touch #objective{font-size:13px;max-width:min(320px,42vw)}
 
 <div class="overlay" id="menu">
   <div class="card">
-    <div class="eyebrow">Ett 3D-äventyr · Bana 1: Huset · Bana 2: Trädgården · Bana 3: Grottan</div>
+    <div class="eyebrow">Ett 3D-äventyr · Bana 1: Huset · Bana 2: Trädgården · Bana 3: Grottan · Bana 4: Snölandet</div>
     <h1>Vivvi<small>och räddningen av Pluto</small></h1>
     <p>Den elaka veterinären <b>Doktor Spruta</b> har tagit Pluto och låst in honom i en bur på övervåningen. Hans hjälpredor vaktar nedervåningen. Hjälp den modiga lilla pomeranianen Vivvi att bitas, skälla och sniffa sig fram till Pluto!</p>
     <div class="foes"><span>Hamstern</span><span>Björnen</span><span>Den blå hönan med vassa tänder</span><span>Boss: Doktor Spruta</span></div>
@@ -171,7 +174,7 @@ body.touch #objective{font-size:13px;max-width:min(320px,42vw)}
       <div><kbd>M</kbd> Musik av/på · <kbd>Esc</kbd> Paus</div>
     </div>
     <p class="note">Skall bedövar fiender en stund, och ett bett mot en bedövad fiende gör dubbel skada. Hoppa på hamstrar för att trampa till dem. Gömda ostbitar ger hälsa.</p>
-    <div class="row"><button class="big" id="playBtn">Spela bana 1</button><button class="big alt" id="play2Btn">Bana 2: Trädgården</button><button class="big alt" id="play3Btn">Bana 3: Grottan</button></div>
+    <div class="row"><button class="big" id="playBtn">Spela bana 1</button><button class="big alt" id="play2Btn">Bana 2: Trädgården</button><button class="big alt" id="play3Btn">Bana 3: Grottan</button><button class="big alt" id="play4Btn">Bana 4: Snölandet</button></div>
     <p class="note" id="reqNote">Spela med tangentbord och mus, eller på en telefon med pekskärm. Ljudet startar när du klickar.</p>
     <p id="err" class="note"></p>
   </div>
@@ -188,6 +191,21 @@ body.touch #objective{font-size:13px;max-width:min(320px,42vw)}
     </div>
     <p class="note">Alla kan simma i grottans sjö. Fiender: orange klätterspindlar, mullvadar som kastar köttbullar och sju studsbollar med röda ögon. Boss: Jättedammsugaren.</p>
     <div class="row"><button class="big alt" id="charBack">Tillbaka</button></div>
+  </div>
+</div>
+<div class="overlay" id="charSel4" hidden>
+  <div class="card" style="max-width:860px">
+    <div class="eyebrow">Bana 4: Snölandet</div>
+    <h2>Välj din hjälte</h2>
+    <p>Det är julafton och snön faller över granskogen. Någonstans ligger en stor röd ost gömd i en säck. Snögubbar kastar snöbollar, isfladdermöss lurar i isgrottorna och tomten gömmer sig med sina renar. Vem ska hitta osten?</p>
+    <div class="chars">
+      <button class="char" data-char="vivvi"><div class="av" style="background:#f08a24">V</div><b>Vivvi</b><span>Modig liten pomeranian.</span><span><b style="font-size:15px">Superkraft:</b> rulla ihop dig (C) och bli osynlig för alla fiender.</span></button>
+      <button class="char" data-char="pluto"><div class="av" style="background:#b8622a">P</div><b>Pluto</b><span>Smidig pinscher.</span><span><b style="font-size:15px">Superkrafter:</b> kissa på fiender (R) och gräv hål (G).</span></button>
+      <button class="char" data-char="plankton"><div class="av" style="background:#e8862e">K</div><b>Plankton</b><span>Stor orange katt.</span><span><b style="font-size:15px">Superkraft:</b> turbospring (håll R).</span></button>
+      <button class="char" data-char="jack"><div class="av" style="background:#b5391f;color:#fff">J</div><b>Jack <em>(ny!)</em></b><span>Husky med röd päls på ryggen och vit päls undertill.</span><span><b style="font-size:15px">Superkrafter:</b> prata (R) med snögubbar, hästar och tomten, bit jättehårt, och bit sönder stora julgranar.</span></button>
+    </div>
+    <p class="note">Hitta en morot och mata en häst så kan du rida på den (X för att kliva av). Hitta tomten i granskogen och hoppa upp i hans släde så hjälper han dig leta efter säcken med den röda osten.</p>
+    <div class="row"><button class="big alt" id="charBack4">Tillbaka</button></div>
   </div>
 </div>
 <div class="overlay" id="pause" hidden>
@@ -406,9 +424,9 @@ function panel(p, w, h, material, x, y, z, ry = 0) {
 }
 
 const WH = 2.6, F2 = 2.75, H2 = 5.25;
-const groundG = new THREE.Group(), upG = new THREE.Group(), houseG = new THREE.Group(), gardenG = new THREE.Group(), caveG = new THREE.Group();
+const groundG = new THREE.Group(), upG = new THREE.Group(), houseG = new THREE.Group(), gardenG = new THREE.Group(), caveG = new THREE.Group(), snowG = new THREE.Group();
 // which scene group new objects of the current level belong to (level 1 has two floors)
-function curG(y = 0, floor = 0) { return game.level === 3 ? caveG : game.level === 2 ? gardenG : (floor || y > 2) ? upG : groundG; }
+function curG(y = 0, floor = 0) { return game.level === 4 ? snowG : game.level === 3 ? caveG : game.level === 2 ? gardenG : (floor || y > 2) ? upG : groundG; }
 scene.add(groundG, upG, houseG, gardenG);
 
 function buildStructure() {
@@ -1290,6 +1308,7 @@ function updateHUD() {
   $('lives').innerHTML = `${PAW} Liv × ${P.lives}`;
   $('cheeseStat').innerHTML = `${CHEESE} ${game.cheeseFound} / ${game.cheeseTotal}`;
   if (game.level === 2) { hud2(); return; }
+  if (game.level === 4) { hud4(); return; }
   if (game.level === 3) { hud3(); return; }
   const groundLeft = enemies.filter(e => e.alive && e.floor === 0).length;
   $('foeStat').innerHTML = `${FOE} ${game.bossStarted ? (boss.alive ? 'Boss!' : 'Klart') : groundLeft + ' kvar'}`;
@@ -1432,6 +1451,8 @@ const DEFS = {
   mole: { hp: 3, r: 0.2, h: 0.45, build: buildMole, speed: 0 },
   ball: { hp: 3, r: 0.14, h: 0.28, build: buildBall, speed: 1.2 },
   vacuum: { hp: 40, r: 0.9, h: 1.45, build: buildVacuum, speed: 1.6 },
+  snowman: { hp: 5, r: 0.3, h: 1.2, build: buildSnowman, speed: 1.1 },
+  icebat: { hp: 2, r: 0.2, h: 0.3, build: buildIceBat, speed: 3 },
 };
 const hpBarGeo = new THREE.PlaneGeometry(1, 1);
 class Enemy {
@@ -1514,8 +1535,9 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyK') doBark();
   if (e.code === 'KeyF') doSniff();
   if (e.code === 'KeyC' && P.canDouble) toggleSleep();
-  if (e.code === 'KeyR' && game.level === 3) doSpecial1();
-  if (e.code === 'KeyG' && game.level === 3) doSpecial2();
+  if (e.code === 'KeyR' && game.level >= 3) doSpecial1();
+  if (e.code === 'KeyG' && game.level >= 3) doSpecial2();
+  if (e.code === 'KeyX' && game.level === 4) l4Interact();
   if (e.code === 'KeyM') { musicMuted = !musicMuted; if (musGain) musGain.gain.value = musicMuted ? 0 : 0.42; toast(musicMuted ? 'Musik av' : 'Musik på', 1); }
   if (e.code === 'Escape' && dragMode) pause();
 });
@@ -1553,17 +1575,24 @@ document.addEventListener('pointerlockerror', () => { dragMode = true; });
 function pause() { if (game.state !== 'playing') return; game.state = 'paused'; $('pause').hidden = false; $('touchUI').hidden = true; }
 function resume() { $('pause').hidden = true; game.state = 'playing'; if (!dragMode) requestLock(); }
 $('resumeBtn').onclick = resume;
-$('againBtn').onclick = () => { try { location.hash = game.won ? '' : game.level === 3 ? 'bana3' : game.level === 2 ? 'bana2' : ''; } catch (e) {} location.reload(); };
+$('againBtn').onclick = () => { try { location.hash = game.won ? '' : game.level === 4 ? 'bana4' : game.level === 3 ? 'bana3' : game.level === 2 ? 'bana2' : ''; } catch (e) {} location.reload(); };
 function beginAudio() { initAudio(); if (actx && actx.state === 'suspended') actx.resume(); }
 $('play2Btn').onclick = () => { beginAudio(); $('menu').hidden = true; $('hud').hidden = false; startLevel2(); game.state = 'playing'; requestLock(); };
-$('nextBtn').onclick = () => { $('end').hidden = true; if (game.level === 1) { startLevel2(); game.state = 'playing'; requestLock(); } else showCharSelect(); };
+$('nextBtn').onclick = () => { $('end').hidden = true; if (game.level === 1) { startLevel2(); game.state = 'playing'; requestLock(); } else if (game.level === 2) showCharSelect(); else showCharSelect4(); };
 $('play3Btn').onclick = () => { beginAudio(); $('menu').hidden = true; showCharSelect(); };
+$('play4Btn').onclick = () => { beginAudio(); $('menu').hidden = true; showCharSelect4(); };
 function showCharSelect() { $('charSel').hidden = false; $('pause').hidden = true; $('touchUI').hidden = true; setTimeout(() => { const b = document.querySelector('.char'); if (b) b.focus(); }, 50); }
-for (const el of document.querySelectorAll('.char')) el.onclick = () => {
+for (const el of document.querySelectorAll('#charSel .char')) el.onclick = () => {
   beginAudio(); $('charSel').hidden = true; $('end').hidden = true; $('menu').hidden = true; $('hud').hidden = false;
   startLevel3(el.dataset.char); game.state = 'playing'; requestLock();
 };
 $('charBack').onclick = () => { try { location.hash = ''; } catch (e) {} location.reload(); };
+function showCharSelect4() { $('charSel4').hidden = false; $('end').hidden = true; $('pause').hidden = true; $('touchUI').hidden = true; setTimeout(() => { const b = document.querySelector('#charSel4 .char'); if (b) b.focus(); }, 50); }
+for (const el of document.querySelectorAll('#charSel4 .char')) el.onclick = () => {
+  beginAudio(); $('charSel4').hidden = true; $('end').hidden = true; $('menu').hidden = true; $('hud').hidden = false;
+  startLevel4(el.dataset.char); game.state = 'playing'; requestLock();
+};
+$('charBack4').onclick = () => { try { location.hash = ''; } catch (e) {} location.reload(); };
 $('playBtn').onclick = () => {
   beginAudio();
   $('menu').hidden = true; $('hud').hidden = false; game.state = 'playing';
@@ -1636,6 +1665,7 @@ addEventListener('touchstart', () => enableTouch(), { passive: true });
   btn('tbSniff', () => doSniff());
   btn('tbSleep', () => { if (P.canDouble) toggleSleep(); });
   btn('tbSp2', () => doSpecial2());
+  btn('tbAct', () => l4Interact());
   // special 1 is a tap for Pluto (pee) but a hold for Plankton (turbo)
   const s1 = $('tbSp1');
   s1.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); s1.classList.add('press'); touch.turbo = true; if (game.state === 'playing') doSpecial1(); }, { passive: false });
@@ -1649,7 +1679,7 @@ addEventListener('touchstart', () => enableTouch(), { passive: true });
 const camFwd = () => new V3(-Math.sin(yaw), 0, -Math.cos(yaw));
 function aliveFoes() { return enemies.filter(e => e.alive && e.awake && !e.under); }
 // level 3: Vivvi curled up is invisible to every enemy
-function playerHidden() { return game.level === 3 && L3.char === 'vivvi' && P.sleep && P.sleepAmt > 0.5; }
+function playerHidden() { return game.level >= 3 && L3.char === 'vivvi' && P.sleep && P.sleepAmt > 0.5; }
 function doBite() {
   if (P.biteCd > 0) return;
   P.sleep = false; P.biteCd = 0.36; P.biteT = 0.24; sfx.bite();
@@ -1672,11 +1702,12 @@ function doBite() {
     if (P.p.y > e.p.y + e.h + 0.05 || P.p.y + P.body.h < e.p.y - 0.05) continue;
     if (d - e.r < 0.45 && (d < e.r + 0.05 || v.normalize().dot(dir) > 0.35)) {
       const stunned = e.stun > 0 || ['dizzy', 'grounded', 'landed', 'tired', 'zap', 'stuck'].includes(e.state);
-      e.damage(stunned ? 4 : 2, dir, 3.5); hit = true;
+      e.damage((stunned ? 4 : 2) * (game.level >= 4 && L3.char === 'jack' ? 2 : 1), dir, 3.5); hit = true;
       if (stunned) burst(mouth, 10, 0xff6a3a, 3, 0.07, 0.4, 2);
     }
   }
   if (game.level === 2) biteBird(mouth);
+  if (game.level === 4) biteTrees(mouth, dir);
   for (let i = 0; i < 6; i++) fxGlow.spawn(mouth, new V3(rand(-0.6, 0.6), rand(0, 0.8), rand(-0.6, 0.6)), 0xffffff, 0.04, 0.2);
   if (hit) game.shake = Math.max(game.shake, 0.08);
 }
@@ -1701,21 +1732,22 @@ function doBark() {
   if (game.level === 2) barkBird(dir);
 }
 let sniffTarget = null, sniffTimer = 0, sniffSpawn = 0;
+function sniffList() { return game.level === 4 ? cheeses.concat(L4.carrotItems) : cheeses; }
 function doSniff() {
   if (P.sniffCd > 0) return;
   P.sniffCd = 3; P.sniffT = 1.0; sfx.sniff();
   let best = null, bd = Infinity;
-  for (const c of cheeses) { if (c.taken) continue; const d = c.p.distanceTo(P.p) + Math.abs(c.p.y - P.p.y) * 4; if (d < bd) { bd = d; best = c; } }
-  for (const c of cheeses) c.glow.visible = false;
+  for (const c of sniffList()) { if (c.taken) continue; const d = c.p.distanceTo(P.p) + Math.abs(c.p.y - P.p.y) * 4; if (d < bd) { bd = d; best = c; } }
+  for (const c of sniffList()) c.glow.visible = false;
   if (!best) { toast('Ingen ostdoft kvar…', 1.6); sniffTarget = null; return; }
   sniffTarget = best; sniffTimer = 5; best.glow.visible = true;
   const dist = best.p.distanceTo(P.p);
-  toast(`Ostdoft! ${dist.toFixed(1).replace('.', ',')} m bort`, 1.8);
+  toast(`${best.blue === undefined ? 'Morotsdoft' : 'Ostdoft'}! ${dist.toFixed(1).replace('.', ',')} m bort`, 1.8);
 }
 
 // ================= PLAYER =================
 function hurtPlayer(n, from) {
-  if (P.inv > 0 || game.state !== 'playing') return;
+  if (P.inv > 0 || game.state !== 'playing' || (game.level === 4 && L4.mode === 'sleigh')) return;
   P.sleep = false;
   P.hearts -= n; P.inv = 1.3; sfx.hurt(); hurtFlash(); game.shake = 0.25;
   if (from) { const d = P.p.clone().sub(from).setY(0); if (d.lengthSq() < 1e-4) d.set(1, 0, 0); d.normalize(); P.kb.set(d.x * 5, 0, d.z * 5); }
@@ -1727,13 +1759,14 @@ function hurtPlayer(n, from) {
 function loseLife() {
   P.lives--; sfx.lose();
   if (P.lives <= 0) { P.hearts = 0; updateHUD(); endGame(false); return; }
-  toast('Vivvi förlorade ett liv!', 2.2);
+  toast(`${game.level >= 3 ? CHARS[L3.char].name : 'Vivvi'} förlorade ett liv!`, 2.2);
   P.hearts = P.maxHearts; P.inv = 2.2;
   P.body.p.copy(game.checkpoint); P.body.vy = 0; P.vel.set(0, 0, 0); P.kb.set(0, 0, 0);
   for (const pr of projectiles) scene.remove(pr.m); projectiles.length = 0;
   for (const s of shockwaves) scene.remove(s.m); shockwaves.length = 0;
   for (const e of enemies) if (e.alive && e.type !== 'vet' && e.type !== 'vacuum' && e.type !== 'mole' && e.type !== 'spider' && e.p.distanceTo(game.checkpoint) < 3) { e.body.p.copy(e.home); e.state = 'idle'; }
   if (game.level === 3) loseLife3();
+  if (game.level === 4) loseLife4();
   if (game.level === 1 && boss.alive && game.bossStarted) { boss.state = 'chase'; boss.t = 2; boss.body.p.set(5, F2, 6); }
   if (game.level === 2) { for (const c of L2.clouds) c.m.parent && c.m.parent.remove(c.m); L2.clouds.length = 0; if (boss.alive && game.bossStarted && boss.state === 'swoop') { boss.state = 'rise'; boss.t2 = 1; } }
   updateHUD();
@@ -1748,17 +1781,18 @@ function updatePlayer(dt) {
   if (keys.KeyQ) yaw += dt * 2.2; if (keys.KeyE) yaw -= dt * 2.2;
   const dir = f.multiplyScalar(iz).addScaledVector(r, ix); let moving = dir.lengthSq() > 0.01;
   if (moving && P.sleep) P.sleep = false;
-  if (P.sleep) { dir.set(0, 0, 0); moving = false; }
+  if (P.sleep || (game.level === 4 && L4.mode === 'sleigh')) { dir.set(0, 0, 0); moving = false; }
   if (moving) dir.normalize();
   const sprint = keys.ShiftLeft || keys.ShiftRight || tm > 0.92;
   // level 3: water (swimming) and Plankton's turbo
   const wat = game.level === 3 ? waterAt(b.p.x, b.p.z) : null;
   const swim = !!(wat && wat.deep && b.p.y < wat.y - 0.1);
-  const turbo = game.level === 3 ? updateTurbo(dt, moving && !swim) : false;
+  const turbo = game.level >= 3 ? updateTurbo(dt, moving && !swim) : false;
   let tgt = moving ? (sprint ? 4.3 : 2.7) * (tm > 0 && tm < 0.6 ? Math.max(0.45, tm * 1.6) : 1) : 0;
   if (turbo && moving) tgt = 7.6;
   if (swim) tgt = moving ? 1.9 : 0;
   else if (wat && b.p.y < wat.y) tgt *= 0.7;
+  if (game.level === 4 && L4.mode === 'horse') tgt *= 1.75;
   updateSwim(swim, wat, dt);
   const acc = b.onGround ? 14 : 5;
   P.vel.x = lerp(P.vel.x, dir.x * tgt, Math.min(1, acc * dt));
@@ -1772,12 +1806,13 @@ function updatePlayer(dt) {
   // jump
   P.coyote = b.onGround ? 0.1 : P.coyote - dt; P.jumpBuf -= dt;
   if (b.onGround) P.jumps = 0;
+  if (game.level === 4 && l4JumpHook()) P.jumpBuf = 0;
   if (P.jumpBuf > 0 && P.sleep) { P.sleep = false; P.jumpBuf = 0; }
   if (swim) {
     // float near the surface; jump from the surface to climb out
     b.vy += G * dt; b.vy = lerp(b.vy, clamp((wat.y - 0.2 - b.p.y) * 5, -2, 2), Math.min(1, dt * 5)); P.jumps = 0;
     if (P.jumpBuf > 0 && b.p.y > wat.y - 0.45) { b.vy = 5.6; P.jumpBuf = 0; P.jumps = 1; sfx.splash(); burst(P.p.clone().setY(wat.y), 14, 0x9fe0ff, 1.6, 0.06, 0.5, 4, fxDust); }
-  } else if (P.jumpBuf > 0 && P.coyote > 0) { b.vy = 5.15; b.onGround = false; P.coyote = 0; P.jumpBuf = 0; P.jumps = 1; sfx.jump(); fxDust.spawn(P.p.clone(), new V3(0, 0.3, 0), 0xe8dccb, 0.15, 0.4); }
+  } else if (P.jumpBuf > 0 && P.coyote > 0) { b.vy = 5.15 * (game.level === 4 && L4.mode === 'horse' ? 1.42 : 1); b.onGround = false; P.coyote = 0; P.jumpBuf = 0; P.jumps = 1; sfx.jump(); fxDust.spawn(P.p.clone(), new V3(0, 0.3, 0), 0xe8dccb, 0.15, 0.4); }
   else if (P.jumpBuf > 0 && P.canDouble && P.jumps < 2 && !b.onGround) { b.vy = 5.8; P.jumps = 2; P.jumpBuf = 0; P.flip = 0.5; sfx.jump2(); burst(P.p.clone().setY(P.p.y + 0.15), 10, 0xffffff, 1.2, 0.06, 0.35, 0, fxDust); }
   const prevY = b.p.y, vyBefore = b.vy;
   moveBody(b, (P.vel.x + P.kb.x) * dt, (P.vel.z + P.kb.z) * dt, dt);
@@ -1830,6 +1865,7 @@ function updatePlayer(dt) {
   applySleepPose(dt);
   vivvi.root.position.copy(b.p); vivvi.root.rotation.y = P.face;
   vivvi.root.visible = P.inv > 0 ? Math.floor(P.inv * 14) % 2 === 0 : true;
+  if (game.level === 4) l4Post(dt);
 }
 
 // ================= ENEMY AI =================
@@ -1875,11 +1911,12 @@ function updateEnemy(e, dt) {
   else if (e.type === 'spider') { spd = updateSpider(e, dt, toP, dist, dy); }
   else if (e.type === 'mole') { spd = updateMole(e, dt, toP, dist, dy); }
   else if (e.type === 'vacuum') { spd = updateVacuum(e, dt, toP, dist, dy); }
+  else if (e.type === 'icebat') { spd = updateIceBat(e, dt, toP, dist, dy); }
   else if (e.stun > 0) {
     e.stun -= dt; moveEnemy(e, 0, 0, dt); e.state = 'chase';
   } else {
     const hid = playerHidden();
-    if (!e.aggro && !hid && sameFloor && dist < ({ bear: 6, hunter: 9, ball: 6 }[e.type] || 5) && lineOfSight(e.p.clone().setY(e.p.y + (e.type === 'hunter' ? 1 : 0)), P.p)) { e.aggro = true; if (e.type === 'hen') sfx.cluck(); if (e.type === 'bear') sfx.growl(); if (e.type === 'hamster') sfx.squeak(); if (e.type === 'ball') sfx.boing(); }
+    if (!e.aggro && !hid && sameFloor && dist < ({ bear: 6, hunter: 9, ball: 6, snowman: 9.5 }[e.type] || 5) && lineOfSight(e.p.clone().setY(e.p.y + (e.type === 'hunter' ? 1 : 0)), P.p)) { e.aggro = true; if (e.type === 'hen') sfx.cluck(); if (e.type === 'bear') sfx.growl(); if (e.type === 'hamster') sfx.squeak(); if (e.type === 'ball') sfx.boing(); }
     if (e.aggro && (hid || dist > (e.type === 'hunter' ? 15 : 10) || !sameFloor)) { e.aggro = false; e.state = 'idle'; }
     if (!e.aggro) { spd = wander(e, dt, e.type === 'bear' ? 0.6 : 0.8); }
     else if (e.type === 'hamster') spd = aiHamster(e, dt, toP, dist, dy);
@@ -1888,6 +1925,7 @@ function updateEnemy(e, dt) {
     else if (e.type === 'hunter') spd = aiHunter(e, dt, toP, dist, dy);
     else if (e.type === 'snake') spd = aiSnake(e, dt, toP, dist, dy);
     else if (e.type === 'ball') spd = aiBall(e, dt, toP, dist, dy);
+    else if (e.type === 'snowman') spd = aiSnowman(e, dt, toP, dist, dy);
   }
   // separation
   if (!e.fly && e.type !== 'car') for (const o of enemies) {
@@ -1898,7 +1936,7 @@ function updateEnemy(e, dt) {
   if (e.p.y < -2) e.body.p.copy(e.home);
   // animate + visuals
   e.anim += dt * (3 + spd * 7);
-  animateEnemy(e, spd, dt); if (game.level === 2) animateEnemy2(e, spd, dt); if (game.level === 3) animateEnemy3(e, spd, dt);
+  animateEnemy(e, spd, dt); if (game.level === 2) animateEnemy2(e, spd, dt); if (game.level === 3) animateEnemy3(e, spd, dt); if (game.level === 4) animateEnemy4(e, spd, dt);
   e.mesh.position.copy(e.p); e.mesh.rotation.y = e.face;
   if (e.sink) { if (e.stun <= 0 && e.state !== 'stuck') e.sink = 0; else e.mesh.position.y -= e.sink; } // fell into one of Pluto's holes
   if (e.type === 'hamster') e.mesh.position.y += Math.abs(Math.sin(e.anim)) * 0.03 * Math.min(1, spd);
@@ -2169,6 +2207,7 @@ function updateCheese(dt) {
 function onEnemyDeath(e) {
   if (game.level === 2) { onEnemyDeath2(e); updateHUD(); return; }
   if (game.level === 3) { onEnemyDeath3(e); updateHUD(); return; }
+  if (game.level === 4) { onEnemyDeath4(e); updateHUD(); return; }
   if (e.floor === 0 && !game.gateOpen && enemies.filter(x => x.alive && x.floor === 0).length === 0) openGate();
   if (e === boss) bossDefeated();
   updateHUD();
@@ -2200,16 +2239,17 @@ function bossDefeated() {
 function endGame(won) {
   game.state = won ? 'won' : 'over'; if (document.pointerLockElement) document.exitPointerLock();
   playSong(null);
-  const L = game.level, hero = L === 3 ? CHARS[L3.char] : CHARS.vivvi;
+  const L = game.level, hero = L >= 3 ? CHARS[L3.char] : CHARS.vivvi;
   $('endEyebrow').textContent = won ? `Bana ${L} klar` : 'Game over';
-  $('endTitle').textContent = won ? ({ 1: 'Vivvi räddade Pluto!', 2: 'Malmannen är besegrad!', 3: 'Jätteosten är räddad!' })[L] : `${hero.name} orkar inte mer…`;
+  $('endTitle').textContent = won ? ({ 1: 'Vivvi räddade Pluto!', 2: 'Malmannen är besegrad!', 3: 'Jätteosten är räddad!', 4: 'God jul! Den röda osten är hittad!' })[L] : `${hero.name} orkar inte mer…`;
   $('endText').textContent = won ? ({
     1: 'Doktor Spruta är besegrad och Pluto är fri. Men ute i trädgården väntar nya äventyr…',
     2: 'Malmannen har flugit tillbaka in i skogen. Vivvi, Plankton och Pluto firar med en stor bit blå ost på verandan. Men under trädgården hörs ett konstigt surrande…',
-    3: `${hero.name} besegrade Jättedammsugaren och fick tillbaka den stora osten. Vivvi, Pluto och Plankton delar på den i kristallernas sken.`,
+    3: `${hero.name} besegrade Jättedammsugaren och fick tillbaka den stora osten. Vivvi, Pluto och Plankton delar på den i kristallernas sken. Men utanför grottan har det börjat snöa…`,
+    4: `${hero.name} fick den stora röda osten ur säcken, och tomten ropade "God jul!" medan renarnas bjällror pinglade över snölandskapet. Vivvi, Pluto, Plankton och Jack firar jul tillsammans i iglon.`,
   })[L] : `${hero.pron} behöver vila tassarna en stund. Försök igen, du vet nu var fienderna gömmer sig!`;
-  $('nextBtn').hidden = !(won && L < 3);
-  $('nextBtn').textContent = L === 1 ? 'Vidare ut i trädgården' : 'Vidare ner i grottan';
+  $('nextBtn').hidden = !(won && L < 4);
+  $('nextBtn').textContent = L === 1 ? 'Vidare ut i trädgården' : L === 2 ? 'Vidare ner i grottan' : 'Vidare till snölandet';
   $('againBtn').textContent = won ? 'Spela igen från början' : 'Försök igen';
   $('stCheese').textContent = `${game.cheeseFound}/${game.cheeseTotal}`; $('stFoes').textContent = game.foes;
   const s = Math.floor(game.time); $('stTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -2843,8 +2883,8 @@ function startLevel2() {
 function toggleSleep() {
   if (!P.body.onGround && !P.sleep) return;
   P.sleep = !P.sleep; P.sleepT = 0;
-  if (P.sleep) { toast(game.level === 3 && L3.char === 'vivvi' ? 'Vivvi är osynlig!' : 'Zzz…', 1.2); osc('sine', [[260, 0], [180, 0.6]], 0.7, 0.08); }
-  if (game.level === 3) updateHUD();
+  if (P.sleep) { toast(game.level >= 3 && L3.char === 'vivvi' ? 'Vivvi är osynlig!' : 'Zzz…', 1.2); osc('sine', [[260, 0], [180, 0.6]], 0.7, 0.08); }
+  if (game.level >= 3) updateHUD();
 }
 function updateSleep(dt) {
   if (!P.sleep) { P.sleepT = 0; return; }
@@ -3359,6 +3399,7 @@ function buildPlutoWalker() {
   return { root, body, head, jaw, tail, legs, hb: { y: 0.43, z: 0.19 } };
 }
 function buildPlayer(char) {
+  if (char === 'jack') return buildJack();
   if (char === 'pluto') return buildPlutoWalker();
   if (char === 'plankton') {
     const c = buildCat();
@@ -3622,7 +3663,7 @@ function updateTurbo(dt, moving) {
   $('stamFill').style.width = (L3.stamina * 100).toFixed(1) + '%'; $('stamina').classList.toggle('tired', L3.tired);
   return on;
 }
-function doSpecial1() { if (L3.char === 'pluto') pee(); else if (L3.char === 'plankton' && L3.tired) toast('Plankton måste vila lite först', 1.2); }
+function doSpecial1() { if (L3.char === 'jack') jackTalk(); else if (L3.char === 'pluto') pee(); else if (L3.char === 'plankton' && L3.tired) toast('Plankton måste vila lite först', 1.2); }
 function doSpecial2() { if (L3.char === 'pluto') dig(); }
 function pee() {
   if (L3.peeCd > 0 || L3.swimming) return;
@@ -3634,7 +3675,7 @@ function pee() {
     if (d < 1.9 + e.r && (d < e.r + 0.3 || v.normalize().dot(dir) > 0.6)) peeOn(e, dir);
   }
   const pd = new THREE.Mesh(new THREE.CircleGeometry(0.32, 20), new THREE.MeshBasicMaterial({ color: 0xf2d43a, transparent: true, opacity: 0.55, depthWrite: false }));
-  pd.rotation.x = -Math.PI / 2; pd.position.set(P.p.x + dir.x * 0.9, P.p.y + 0.02, P.p.z + dir.z * 0.9); caveG.add(pd); L3.puddles.push({ m: pd, t: 5 });
+  pd.rotation.x = -Math.PI / 2; pd.position.set(P.p.x + dir.x * 0.9, P.p.y + 0.02, P.p.z + dir.z * 0.9); curG().add(pd); L3.puddles.push({ m: pd, t: 5 });
 }
 function peeOn(e, dir) {
   burst(e.p.clone().setY(e.p.y + Math.min(0.4, e.h * 0.5)), 12, 0xf2d43a, 1.5, 0.06, 0.5, 3);
@@ -3652,7 +3693,7 @@ function dig() {
   if (!b.onGround || L3.swimming || Math.abs(b.p.y) > 0.05 || waterAt(hx, hz) || insideSolid(new V3(hx, 0.1, hz)) || (Math.abs(hx - 20.3) < 0.9 && Math.abs(hz) < 2.2)) { toast('Här går det inte att gräva', 1); return; }
   P.sleep = false; L3.digCd = DIG_CD; L3.digT = 0.6; sfx.dig();
   if (L3.holes.length >= 2) removeHole(L3.holes[0]);
-  const g = new THREE.Group(); g.position.set(hx, 0, hz); caveG.add(g);
+  const g = new THREE.Group(); g.position.set(hx, 0, hz); curG().add(g);
   const d = new THREE.Mesh(new THREE.CircleGeometry(0.46, 24), M3.holeDark); d.rotation.x = -Math.PI / 2; d.position.y = 0.016; g.add(d);
   const r = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.09, 6, 24), M3.dirt); r.rotation.x = -Math.PI / 2; r.scale.z = 0.55; r.position.y = 0.02; g.add(r);
   sph(g, -dir.x * 0.75, 0.04, -dir.z * 0.75, 1, M3.dirt, 0.22, 0.09, 0.22);
@@ -3688,6 +3729,7 @@ function updateHoles(dt) {
   }
 }
 function specialCooldowns() {
+  if (L3.char === 'jack') { setCd('abSp1', Math.max(0, L4.talkCd / TALK_CD)); if (touch.on) $('tbSp1').classList.toggle('cooling', L4.talkCd > 0); return; }
   if (L3.char === 'pluto') { setCd('abSp1', Math.max(0, L3.peeCd / PEE_CD)); setCd('abSp2', Math.max(0, L3.digCd / DIG_CD)); }
   if (L3.char === 'plankton') setCd('abSp1', L3.tired ? 1 : 0);
   if (touch.on) { $('tbSp1').classList.toggle('cooling', L3.char === 'pluto' ? L3.peeCd > 0 : L3.tired); $('tbSp2').classList.toggle('cooling', L3.digCd > 0); }
@@ -4126,6 +4168,1020 @@ function updateLevel3(dt) {
   $('hint').textContent = hint;
 }
 
+// ================= LEVEL 4: SNÖLANDET =================
+CHARS.jack = { name: 'Jack', pron: 'Han', h: 0.4 };
+const CARROT = '<svg viewBox="0 0 24 24"><path d="M4 20 L15 8 L18 11 Z" fill="#ff8c1a"/><path d="M16 9 l2-6 M16 9 l6-2 M16 9 l1-6" stroke="#4fbf5a" stroke-width="2" stroke-linecap="round"/></svg>';
+const L4 = { mode: 'walk', ride: null, horses: [], carrotItems: [], carrots: 0, giants: [], igloos: [], caves: [], santa: null, sack: null, big: null,
+  sackOpen: false, foundSanta: false, bellT: 0, talkCd: 0, hintCd: 0, fallen: 0, camPrev: 2.3, snowPts: null, snowVel: null,
+  sunOff: new V3(-3, 9, 4), sackPos: new V3(-6, 0, -8), santaPos: new V3(27, 0, -4), startPos: new V3(-28, 0, 28), won: false,
+  tour: [[30, 8], [14, 22], [-10, 26], [-26, 14], [-30, -8], [-20, -22], [-8, -8], [6, -24], [24, -26], [30, -14]], stars: null };
+const TALK_CD = 4;
+const glowCache = {};
+function glowSpr(color, scale, x, y, z, p, op = 1) {
+  const tex = glowCache[color] || (glowCache[color] = glowTex(color));
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: op }));
+  s.scale.set(scale, scale, 1); s.position.set(x, y, z); p.add(s); return s;
+}
+
+// ---------- sounds + music ----------
+Object.assign(sfx, {
+  bell(v = 1) { for (let i = 0; i < 4; i++) { osc('sine', [[1760 * (1 + i * 0.18), 0]], 0.55, 0.05 * v, i * 0.1); osc('sine', [[2637 * (1 + i * 0.1), 0]], 0.4, 0.03 * v, i * 0.1); } },
+  hoof() { nz(0.05, 0.14, 0, 'bandpass', 520, 2.5); },
+  neigh() { osc('sawtooth', [[420, 0], [880, 0.12], [520, 0.3], [380, 0.6]], 0.65, 0.1, 0, ['bandpass', 900, 1.1]); },
+  snowThrow() { nz(0.14, 0.12, 0, 'bandpass', 1500, 0.8); },
+  splat() { nz(0.2, 0.2, 0, 'lowpass', 1000, 0.8); },
+  batScreech() { osc('square', [[2400, 0], [3400, 0.05], [1900, 0.16]], 0.18, 0.045); },
+  crunch() { for (let i = 0; i < 4; i++) nz(0.06, 0.22, i * 0.05, 'lowpass', 600 + i * 90, 1); },
+  treeFall() { nz(1.3, 0.2, 0, 'lowpass', 520, 0.7); osc('sawtooth', [[95, 0], [38, 1.1]], 1.3, 0.1, 0, ['lowpass', 400]); },
+  talk() { for (let i = 0; i < 4; i++) osc('square', [[300 + Math.random() * 160, 0]], 0.07, 0.05, i * 0.08, ['lowpass', 1400]); },
+  hoho() { for (let i = 0; i < 3; i++) osc('sawtooth', [[150, 0], [105, 0.14]], 0.17, 0.16, i * 0.2, ['lowpass', 520]); },
+});
+Object.assign(SONGS, {
+  snow: { bpm: 104, wave: 'triangle', vol: 0.08,
+    lead: [76, 76, 76, 0, 76, 76, 76, 0, 76, 79, 72, 74, 76, 0, 0, 0, 77, 77, 77, 77, 77, 76, 76, 76, 76, 74, 74, 76, 74, 0, 79, 0],
+    bass: [48, 48, 53, 48, 48, 53, 48, 43] },
+});
+
+// ---------- textures + materials ----------
+const texSnow = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#eef3fc'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const x = rand(0, w), y = rand(0, h), r = rand(20, 80); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(190,210,240,0.22)'); gr.addColorStop(1, 'rgba(190,210,240,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.8)' : 'rgba(170,195,230,0.35)'; g.fillRect(rand(0, w), rand(0, h), rand(1, 2.5), rand(1, 2.5)); }
+});
+const texBlocks = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#f2f7ff'; g.fillRect(0, 0, w, h);
+  const rows = 6, rh = h / rows;
+  g.strokeStyle = '#9fb4d2'; g.lineWidth = 3;
+  for (let r = 0; r < rows; r++) {
+    g.beginPath(); g.moveTo(0, r * rh); g.lineTo(w, r * rh); g.stroke();
+    const off = r % 2 ? w / 8 : 0;
+    for (let k = 0; k < 4; k++) { const x = off + k * w / 4; g.beginPath(); g.moveTo(x, r * rh); g.lineTo(x, (r + 1) * rh); g.stroke(); }
+  }
+  for (let i = 0; i < 600; i++) { g.fillStyle = `rgba(160,185,220,${rand(0.05, 0.2)})`; g.fillRect(rand(0, w), rand(0, h), rand(1, 3), rand(1, 3)); }
+});
+texBlocks.repeat.set(5, 1.6);
+const texIce = canvasTex(256, 256, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#b6e2ff'); gr.addColorStop(0.5, '#7fbdf2'); gr.addColorStop(1, '#a6d8fb');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(255,255,255,${rand(0.1, 0.45)})`; g.lineWidth = rand(0.6, 2.2); g.beginPath(); const x = rand(0, w), y = rand(0, h); g.moveTo(x, y); g.lineTo(x + rand(-70, 70), y + rand(-70, 70)); g.stroke(); }
+});
+const M4 = {
+  snow: new THREE.MeshStandardMaterial({ map: texSnow, roughness: 0.95, color: 0xffffff }),
+  blocks: new THREE.MeshStandardMaterial({ map: texBlocks, roughness: 0.9, side: THREE.DoubleSide }),
+  ice: new THREE.MeshStandardMaterial({ map: texIce, color: 0xcfeaff, roughness: 0.18, metalness: 0.1, emissive: 0x0d3a70, emissiveIntensity: 0.5 }),
+  iceFloor: new THREE.MeshStandardMaterial({ color: 0xa5d8ff, roughness: 0.08, metalness: 0.35, emissive: 0x0a2a55, emissiveIntensity: 0.4 }),
+  greenI: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }),
+  greenG: new THREE.MeshStandardMaterial({ color: 0x1d6a40, roughness: 0.85, flatShading: true }),
+  snowCap: mat(0xf3f7ff, { roughness: 0.95 }),
+  bark: mat(0x5a3a24, { roughness: 1 }),
+};
+const SNOW_ROCK = { base: [0.55, 0.62, 0.75], fleck: [0.92, 0.95, 1], moss: [0.93, 0.96, 1] };
+const coneUnit = new THREE.ConeGeometry(1, 1, 9, 1).translate(0, 0.5, 0);
+const trunkUnit = new THREE.CylinderGeometry(1, 1.25, 1, 7).translate(0, 0.5, 0);
+const icicleUnit = new THREE.ConeGeometry(1, 1, 6, 1).rotateX(Math.PI).translate(0, -0.5, 0);
+const spruceCols = [0x1c5a3c, 0x23653f, 0x1a4f36, 0x2a6e47].map(c => new THREE.Color(c));
+function starGeo(R, r, depth) {
+  const s = new THREE.Shape();
+  for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + Math.PI / 2, rad = i % 2 ? r : R; const x = Math.cos(a) * rad, y = Math.sin(a) * rad; if (i) s.lineTo(x, y); else s.moveTo(x, y); }
+  s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false }); g.translate(0, 0, -depth / 2); return g;
+}
+const starG = starGeo(0.5, 0.22, 0.12);
+
+// ---------- trees ----------
+function addForest(list) {
+  const N = list.length; if (!N) return;
+  const mk = (geo, m, shadow = true) => { const im = new THREE.InstancedMesh(geo, m, N); im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = false; snowG.add(im); return im; };
+  const greens = [], snows = []; for (let k = 0; k < 5; k++) { greens.push(mk(coneUnit, M4.greenI)); snows.push(mk(coneUnit, M4.snowCap, false)); }
+  const trunks = mk(trunkUnit, M4.bark);
+  const M4x = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new V3(), ps = new V3();
+  list.forEach((t, i) => {
+    const h = t.h, col = spruceCols[(Math.random() * 4) | 0].clone().multiplyScalar(rand(0.9, 1.1));
+    for (let k = 0; k < 5; k++) {
+      const by = h * (0.13 + 0.165 * k), th = h * (0.37 - 0.03 * k), r = h * (0.31 - 0.052 * k);
+      q.setFromAxisAngle(new V3(0, 1, 0), rand(0, TAU));
+      M4x.compose(ps.set(t.x, by, t.z), q, sc.set(r, th, r)); greens[k].setMatrixAt(i, M4x); greens[k].setColorAt(i, col);
+      M4x.compose(ps.set(t.x, by + th * 0.46, t.z), q, sc.set(r * 0.57, th * 0.54, r * 0.57)); snows[k].setMatrixAt(i, M4x);
+    }
+    const tr = h * 0.04; M4x.compose(ps.set(t.x, 0, t.z), q.identity(), sc.set(tr, h * 0.3, tr)); trunks.setMatrixAt(i, M4x);
+    addCol(t.x - 0.3, t.x + 0.3, 0, 3, t.z - 0.3, t.z + 0.3);
+  });
+}
+function buildGiant(x, z, h, o = {}) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); snowG.add(g);
+  const piv = new THREE.Group(); g.add(piv);
+  const K = 6, greens = [], snows = [], tiers = [];
+  for (let k = 0; k < K; k++) {
+    const by = h * (0.1 + 0.145 * k), th = h * (0.34 - 0.032 * k), r = h * (0.3 - 0.046 * k); tiers.push({ by, th, r });
+    greens.push(coneUnit.clone().scale(r, th, r).translate(0, by, 0));
+    snows.push(coneUnit.clone().scale(r * 0.58, th * 0.58, r * 0.58).translate(0, by + th * 0.44, 0));
+  }
+  const fol = new THREE.Mesh(mergeGeos(greens), M4.greenG); fol.castShadow = true; fol.receiveShadow = true; piv.add(fol);
+  const sn = new THREE.Mesh(mergeGeos(snows), M4.snowCap); sn.receiveShadow = true; piv.add(sn);
+  const trunk = new THREE.Mesh(trunkUnit, M4.bark); trunk.scale.set(h * 0.045, h * 0.28, h * 0.045); trunk.castShadow = true; piv.add(trunk);
+  const NB = 44, bauble = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), NB);
+  const NL = 60, lights = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), NL);
+  const BC = [0xff3b4e, 0xffd23f, 0x4aa8ff, 0xff7ad9, 0x7ee08a, 0xffffff].map(c => new THREE.Color(c));
+  const M4x = new THREE.Matrix4(), q = new THREE.Quaternion(), ps = new V3(), sc = new V3();
+  const onCone = () => { const t = tiers[(Math.random() * (K - 1)) | 0], f = rand(0.08, 0.8), a = rand(0, TAU), rad = t.r * (1 - f) * 1.03; return ps.set(Math.cos(a) * rad, t.by + t.th * f, Math.sin(a) * rad); };
+  for (let i = 0; i < NB; i++) { onCone(); const s = h * 0.016; M4x.compose(ps, q, sc.set(s, s, s)); bauble.setMatrixAt(i, M4x); bauble.setColorAt(i, BC[i % 6]); }
+  for (let i = 0; i < NL; i++) { onCone(); const s = h * 0.008; M4x.compose(ps, q, sc.set(s, s, s)); lights.setMatrixAt(i, M4x); lights.setColorAt(i, new THREE.Color(Math.random() < 0.5 ? 0xfff0b0 : 0xffc97a)); }
+  bauble.frustumCulled = lights.frustumCulled = false; piv.add(bauble, lights);
+  const star = new THREE.Mesh(starG, new THREE.MeshBasicMaterial({ color: 0xffd84a })); star.scale.setScalar(h * 0.06); star.position.y = h * 1.0; piv.add(star);
+  glowSpr('rgba(255,215,90,1)', h * 0.28, 0, h * 1.0, 0, piv, 0.8);
+  const half = o.half ?? 0.9;
+  const col = addCol(x - half, x + half, 0, 3.2, z - half, z + half);
+  const tr = { g, piv, col, hp: 6, x, z, h, dead: false, fall: -1, shake: 0, fd: new V3(), ring: !!o.ring, cx: o.cx ?? x, cz: o.cz ?? z, tip: false };
+  L4.giants.push(tr); return tr;
+}
+function biteTrees(mouth, dir) {
+  for (const tr of L4.giants) {
+    if (tr.dead) continue;
+    const dx = tr.x - P.p.x, dz = tr.z - P.p.z, d = Math.hypot(dx, dz);
+    if (d > 1.9 || P.p.y > 2.5) continue;
+    if (dx * dir.x + dz * dir.z < -d * 0.1) continue;
+    if (L3.char !== 'jack') {
+      if (L4.hintCd <= 0) { L4.hintCd = 3; toast('Granen är för stor för mig att bita ner…', 1.8); say(CHARS[L3.char].name, 'Aj, mina tänder! Bara Jack är stark nog att bita sönder en jättegran.', 3.2); }
+      burst(mouth, 5, 0xffffff, 1, 0.05, 0.3, 0, fxDust); return;
+    }
+    tr.hp -= 2; tr.shake = 0.4; sfx.crunch(); game.shake = Math.max(game.shake, 0.12);
+    burst(mouth, 14, 0x9a6a3a, 2, 0.06, 0.5, 4); burst(mouth.clone().setY(mouth.y + 0.5), 12, 0xffffff, 1.5, 0.1, 0.8, 1, fxDust);
+    if (tr.hp <= 0) fellTree(tr); else toast(['Knak!', 'Krasch!', 'Nästan!'][(Math.random() * 3) | 0], 0.8);
+    return;
+  }
+}
+function fellTree(tr) {
+  tr.dead = true; tr.col.on = false; tr.fall = 0; L4.fallen++;
+  if (tr.ring) { const rx = tr.x - tr.cx, rz = tr.z - tr.cz, L = Math.hypot(rx, rz) || 1, s = Math.random() < 0.5 ? 1 : -1; tr.fd.set(-rz / L * s, 0, rx / L * s); }
+  else { tr.fd.set(tr.x - P.p.x, 0, tr.z - P.p.z).normalize(); }
+  sfx.treeFall(); say('Jack', 'Timmer! Där föll en jättegran!', 2.6);
+}
+function updateGiants(dt) {
+  for (const tr of L4.giants) {
+    if (!tr.dead) {
+      if (tr.shake > 0) { tr.shake -= dt; tr.piv.rotation.z = Math.sin(performance.now() / 18) * tr.shake * 0.05; tr.piv.rotation.x = Math.cos(performance.now() / 23) * tr.shake * 0.04; }
+      else { tr.piv.rotation.x = tr.piv.rotation.z = 0; }
+      continue;
+    }
+    if (tr.fall < 0 || tr.fall >= 1.5) continue;
+    tr.fall += dt; const k = Math.min(1, tr.fall / 1.5), a = 1.52 * k * k;
+    tr.piv.quaternion.setFromAxisAngle(new V3(tr.fd.z, 0, -tr.fd.x), a);
+    if (tr.fall >= 1.5 && !tr.tip) {
+      tr.tip = true; sfx.thud(); game.shake = Math.max(game.shake, 0.3);
+      burst(new V3(tr.x + tr.fd.x * tr.h * 0.5, 0.4, tr.z + tr.fd.z * tr.h * 0.5), 50, 0xffffff, 3.5, 0.16, 1.4, 1, fxDust);
+      addCheese(tr.x + tr.fd.x * 1.8 + tr.fd.z * 0.6, 0, tr.z + tr.fd.z * 1.8 - tr.fd.x * 0.6, false);
+      toast('En ostbit trillade ut ur granen!', 1.8);
+    }
+  }
+}
+
+// ---------- igloo ----------
+function buildIgloo(cx, cz, o = {}) {
+  const R = 2.7, G = new THREE.Group(); G.position.set(cx, 0, cz); snowG.add(G);
+  const a = 0.17, th0 = Math.acos(1.0 / R);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 14, Math.PI / 2 + a, TAU - 2 * a, 0, Math.PI / 2), M4.blocks); dome.castShadow = true; dome.receiveShadow = true; G.add(dome);
+  const lint = new THREE.Mesh(new THREE.SphereGeometry(R, 8, 6, Math.PI / 2 - a, 2 * a, 0, th0), M4.blocks); lint.castShadow = true; G.add(lint);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.5, 24), mat(o.rug ?? 0x8a2b2b, { roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.02; rug.receiveShadow = true; G.add(rug);
+  glowSpr('rgba(255,170,80,1)', 2.2, 0, 0.55, R - 0.15, G, 0.9);
+  for (let i = 0; i < 16; i++) {
+    const an = i / 16 * TAU; if (Math.abs(Math.atan2(Math.sin(an - Math.PI / 2), Math.cos(an - Math.PI / 2))) < 0.2) continue;
+    const x = cx + Math.cos(an) * 2.3, z = cz + Math.sin(an) * 2.3; addCol(x - 0.5, x + 0.5, 0, 2.3, z - 0.5, z + 0.5, true);
+  }
+  addCol(cx - 1.9, cx + 1.9, 2.3, 2.9, cz - 1.9, cz + 1.9, true);
+  // furniture: table with a lantern, crates, a bedroll
+  cyl(G, 0.95, 0, -0.95, 0.36, 0.36, 0.34, mat(0x8a5a30, { roughness: 0.8 }));
+  cyl(G, 0.95, 0.34, -0.95, 0.07, 0.07, 0.17, mat(0xffd9a0, { emissive: 0xffa040, emissiveIntensity: 1.6 }));
+  addCol(cx + 0.55, cx + 1.35, 0, 0.36, cz - 1.35, cz - 0.55);
+  const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 12), mat(o.roll ?? 0x3a5a9a, { roughness: 1 })); roll.rotation.z = Math.PI / 2; roll.position.set(-0.7, 0.2, -1.0); roll.castShadow = true; G.add(roll);
+  box(-1.45, -1.05, 0, 0.35, 0.2, 0.6, mat(0x7a4a22), { parent: G });
+  pointLight(G, 0, 1.5, 0, 0xff9a4a, 6, 7);
+  L4.igloos.push({ x: cx, z: cz, cp: new V3(cx, 0, cz + 0.9), seen: false });
+  return G;
+}
+function addCarrotItem(x, y, z) {
+  const g = new THREE.Group(); g.position.set(x, y, z); snowG.add(g);
+  const body = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.26, 8), mat(0xff8a1c, { roughness: 0.6 })); body.rotation.z = Math.PI / 2; body.castShadow = true; g.add(body);
+  for (let k = -1; k <= 1; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.1, 5), mat(0x3fae4a)); lf.rotation.z = -Math.PI / 2 + k * 0.35; lf.position.set(0.16, k * 0.025, 0); g.add(lf); }
+  const glow = glowSpr('rgba(255,150,40,1)', 0.75, 0, 0.02, 0, g); glow.visible = false; glow.material.depthTest = false; glow.renderOrder = 10;
+  const c = { g, glow, p: new V3(x, y, z), taken: false, spin: rand(0, TAU) }; L4.carrotItems.push(c); return c;
+}
+
+// ---------- ice caves ----------
+function buildIceCave(cx, cz) {
+  parent = snowG; const G = snowG;
+  const W = { uv: 3, cast: true, col: true, cam: true };
+  const X = (x0, x1, y0, y1, z0, z1, m = M4.ice) => box(cx + x0, cx + x1, y0, y1, cz + z0, cz + z1, m, W);
+  X(-5.2, -4.2, 0, 3.4, -7.5, 1.5); X(4.2, 5.2, 0, 3.4, -7.5, 1.5); X(-5.2, 5.2, 0, 3.4, -7.5, -6.5);
+  X(-5.2, -1.3, 0, 3.4, 0.5, 1.5); X(1.3, 5.2, 0, 3.4, 0.5, 1.5);
+  X(-5.2, 5.2, 3.2, 4.4, -7.5, 1.5);
+  X(-2.3, -1.3, 0, 2.8, 1.5, 6.5); X(1.3, 2.3, 0, 2.8, 1.5, 6.5); X(-2.3, 2.3, 2.6, 3.6, 1.5, 6.5);
+  // snow heaped on top so it reads as a frozen hill
+  sph(G, cx, 4.2, cz - 3, 1, M4.snow, 6.4, 1.6, 5.8);
+  sph(G, cx, 3.4, cz + 4, 1, M4.snow, 3.1, 1.0, 3.0);
+  for (const [dx, dz, s] of [[-5.6, -2, 1.6], [5.6, -3, 1.8], [-5.4, -6, 2.0], [5.4, 0, 1.4], [0, -8, 2.6], [-3, 7, 1.3], [3, 7, 1.2]]) sph(G, cx + dx, 0.2, cz + dz, 1, M4.snow, s, 0.9, s);
+  // floor sheen
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 7), M4.iceFloor); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, 0.015, cz - 3); fl.receiveShadow = true; G.add(fl);
+  const fl2 = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5), M4.iceFloor); fl2.rotation.x = -Math.PI / 2; fl2.position.set(cx, 0.015, cz + 4); fl2.receiveShadow = true; G.add(fl2);
+  // pillars
+  for (const [px, pz] of [[-2.2, -1.8], [2.2, -1.8], [-2.2, -4.6], [2.2, -4.6]]) {
+    cyl(G, cx + px, 0, cz + pz, 0.3, 0.46, 3.3, M4.ice, 8); addCol(cx + px - 0.4, cx + px + 0.4, 0, 3.3, cz + pz - 0.4, cz + pz + 0.4, true);
+  }
+  // icicles
+  const NI = 46, ic = new THREE.InstancedMesh(icicleUnit, M4.ice, NI), M4x = new THREE.Matrix4(), ps = new V3(), sc = new V3(), q = new THREE.Quaternion();
+  for (let i = 0; i < NI; i++) {
+    const inCh = i < 34, len = rand(0.35, 1.1), r = rand(0.05, 0.12);
+    ps.set(cx + (inCh ? rand(-4.1, 4.1) : rand(-1.2, 1.2)), inCh ? 3.2 : 2.6, cz + (inCh ? rand(-6.4, 0.4) : rand(1.6, 6.4)));
+    M4x.compose(ps, q, sc.set(r, len, r)); ic.setMatrixAt(i, M4x);
+  }
+  ic.frustumCulled = false; G.add(ic);
+  // glowing crystals in the corners
+  for (const [kx, kz, c] of [[-3.7, -6.0, 0x3ff0ff], [3.7, -6.0, 0xff4fd8], [-3.8, -0.2, 0x9d6bff], [3.8, -0.3, 0x3ff0ff], [0, -6.2, 0x6bff7a]]) {
+    const cm = mat(c, { emissive: c, emissiveIntensity: 0.9, roughness: 0.2 });
+    for (let k = 0; k < 4; k++) { const cr = new THREE.Mesh(new THREE.ConeGeometry(rand(0.07, 0.14), rand(0.5, 1.2), 5), cm); cr.position.set(cx + kx + rand(-0.25, 0.25), 0.3, cz + kz + rand(-0.25, 0.25)); cr.rotation.set(rand(-0.4, 0.4), 0, rand(-0.4, 0.4)); G.add(cr); }
+    glowSpr(`rgba(${(c >> 16) & 255},${(c >> 8) & 255},${c & 255},1)`, 1.7, cx + kx, 0.5, cz + kz, G, 0.7);
+  }
+  pointLight(G, cx, 2.0, cz - 3, 0x66b8ff, 7, 12);
+  glowSpr('rgba(130,200,255,1)', 3.4, cx, 1.2, cz + 6.2, G, 0.7);
+  // pedestal with a carrot
+  box(cx - 0.35, cx + 0.35, 0, 0.5, cz - 5.95, cz - 5.25, M4.ice, { col: true });
+  L4.caves.push({ x: cx, z: cz, cp: new V3(cx, 0, cz + 4.6), seen: false });
+  return { carrot: new V3(cx, 0.62, cz - 5.6) };
+}
+
+// ---------- fences, camp, sack ----------
+function buildFence(x0, x1, z0, z1, gapX0, gapX1) {
+  parent = snowG; const wood = mat(0x7a5230, { roughness: 0.9 });
+  const seg = (a0, a1, b0, b1) => { box(a0, a1, 0.05, 0.62, b0, b1, mat(0x9a6c40, { roughness: 0.9 }), { col: true }); box(a0 - 0.02, a1 + 0.02, 0.62, 0.8, b0 - 0.02, b1 + 0.02, wood, { col: true }); };
+  seg(x0, x1, z0 - 0.05, z0 + 0.05); seg(x0, gapX0, z1 - 0.05, z1 + 0.05); seg(gapX1, x1, z1 - 0.05, z1 + 0.05);
+  seg(x0 - 0.05, x0 + 0.05, z0, z1); seg(x1 - 0.05, x1 + 0.05, z0, z1);
+  for (let x = x0; x <= x1 + 0.01; x += 1.6) for (const z of [z0, z1]) { if (z === z1 && x > gapX0 - 0.1 && x < gapX1 + 0.1) continue; box(x - 0.07, x + 0.07, 0, 1.0, z - 0.07, z + 0.07, wood, {}); }
+  for (let z = z0; z <= z1 + 0.01; z += 1.6) for (const x of [x0, x1]) box(x - 0.07, x + 0.07, 0, 1.0, z - 0.07, z + 0.07, wood, {});
+}
+function buildSack(x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); snowG.add(g);
+  const burlap = mat(0xb08d57, { roughness: 1 });
+  sph(g, 0, 0.38, 0, 1, burlap, 0.42, 0.4, 0.42);
+  cyl(g, 0, 0.62, 0, 0.14, 0.25, 0.2, burlap, 12);
+  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.3, 8), burlap); tuft.position.y = 0.97; tuft.castShadow = true; g.add(tuft);
+  const rope = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.025, 6, 16), mat(0x7a1c1c)); rope.rotation.x = Math.PI / 2; rope.position.y = 0.84; g.add(rope);
+  const flap = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.16, 0.22, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xb08d57, roughness: 1, side: THREE.DoubleSide })); flap.position.y = 0.82; flap.visible = false; g.add(flap);
+  for (const [px, py, pz] of [[0.3, 0.3, 0.3], [-0.25, 0.5, 0.33], [0.1, 0.2, -0.4]]) box(px - 0.06, px + 0.06, py - 0.06, py + 0.06, pz - 0.01, pz + 0.01, mat(0x6a4a22), { parent: g });
+  sph(g, 0.1, 0.05, 0.1, 1, M4.snow, 0.7, 0.22, 0.7); // drift on the ground
+  const gifts = [[0.9, 0.5, 0xc8242c], [-0.85, 0.7, 0x2f7d5a], [0.4, -0.95, 0x3a6ad0]];
+  for (const [gx, gz, c] of gifts) { box(gx - 0.18, gx + 0.18, 0, 0.3, gz - 0.18, gz + 0.18, mat(c, { roughness: 0.6 }), { parent: g }); box(gx - 0.19, gx + 0.19, 0.12, 0.18, gz - 0.03, gz + 0.03, mat(0xffd23f), { parent: g }); }
+  return { g, flap, tuft, p: new V3(x, 0, z) };
+}
+function buildRedCheese(scale = 6.5) {
+  const g = new THREE.Group(); const cm = new THREE.Mesh(cheeseGeo, new THREE.MeshStandardMaterial({ color: 0xd8262e, roughness: 0.45, emissive: 0x5a0e12 })); cm.scale.setScalar(scale); cm.castShadow = true; g.add(cm);
+  for (const [hx, hy, hz, r] of [[0.15, 0.25, 0.0, 0.07], [0.35, 0.14, 0.12, 0.05], [0.0, 0.42, -0.05, 0.06]]) sph(g, hx, hy, hz, r, mat(0x8a1218, { roughness: 0.6 }));
+  const glow = glowSpr('rgba(255,70,70,1)', 3, 0, 0.35, 0, g); return { g, glow };
+}
+function buildCamp(x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); snowG.add(g);
+  for (let i = 0; i < 5; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 6), mat(0x4a2e18)); lg.position.set(Math.cos(i / 5 * TAU) * 0.28, 0.12, Math.sin(i / 5 * TAU) * 0.28); lg.rotation.set(Math.PI / 2, 0, i / 5 * TAU + 0.3); lg.rotation.order = 'YXZ'; g.add(lg); }
+  const fl = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 7), new THREE.MeshBasicMaterial({ color: 0xffa030 })); fl.position.y = 0.4; g.add(fl);
+  const fl2 = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.42, 6), new THREE.MeshBasicMaterial({ color: 0xffe070 })); fl2.position.y = 0.36; g.add(fl2);
+  glowSpr('rgba(255,150,50,1)', 2.4, 0, 0.5, 0, g, 0.7); pointLight(g, 0, 0.9, 0, 0xff8a3a, 5, 9);
+  g.userData.flames = [fl, fl2]; return g;
+}
+
+// ---------- Jack, the husky: red back, white underneath ----------
+function buildJack() {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const RC = [new THREE.Color(0xb0361f), new THREE.Color(0xc2442a), new THREE.Color(0x9a2c18)];
+  const WC = [new THREE.Color(0xf8f4ee), new THREE.Color(0xece6dc), new THREE.Color(0xfffdf8)];
+  const red = mat(0xb5391f, { roughness: 1 }), white = mat(0xf6f2ec, { roughness: 1 }), black = mat(0x0c0a0a, { roughness: 0.2 }), pink = mat(0xe8707a, { roughness: 0.6 });
+  sph(body, 0, 0.29, 0, 1, red, 0.1, 0.105, 0.21);
+  sph(body, 0, 0.2, 0.01, 1, white, 0.088, 0.065, 0.19);
+  fluffBall(body, 220, new V3(0, 0.3, 0), new V3(0.105, 0.108, 0.215), 0.026, 0.04, RC, d => d.y > -0.05, true);
+  fluffBall(body, 150, new V3(0, 0.22, 0.01), new V3(0.1, 0.085, 0.2), 0.026, 0.04, WC, d => d.y < 0.05, true);
+  fluffBall(body, 70, new V3(0, 0.3, 0.17), new V3(0.09, 0.1, 0.07), 0.026, 0.04, WC, d => d.z > 0.1 && d.y < 0.4, true); // white chest
+  const head = new THREE.Group(); head.position.set(0, 0.4, 0.2); body.add(head);
+  sph(head, 0, 0, 0, 1, red, 0.078, 0.074, 0.078);
+  fluffBall(head, 70, new V3(0, 0, -0.01), new V3(0.084, 0.08, 0.08), 0.017, 0.027, RC, d => d.y > 0.1 && d.z < 0.6, true);
+  sph(head, 0, -0.02, 0.05, 1, white, 0.058, 0.05, 0.05);                 // white mask
+  sph(head, 0, -0.03, 0.1, 1, white, 0.036, 0.03, 0.06);                  // muzzle
+  sph(head, 0, -0.018, 0.158, 1, black, 0.014, 0.011, 0.01);              // nose
+  for (const s of [-1, 1]) {
+    sph(head, s * 0.04, 0.018, 0.062, 1, mat(0x8fd0ff, { roughness: 0.15, emissive: 0x143a5a }), 0.014, 0.014, 0.01);
+    sph(head, s * 0.04, 0.018, 0.071, 0.006, black);
+    sph(head, s * 0.039, 0.022, 0.074, 0.0025, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    sph(head, s * 0.042, 0.047, 0.066, 1, white, 0.012, 0.006, 0.01);      // white eyebrow dots
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.07, 4), red); ear.position.set(s * 0.05, 0.085, -0.012); ear.rotation.z = -s * 0.1; ear.castShadow = true; head.add(ear);
+    const ei = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.046, 4), white); ei.position.set(s * 0.05, 0.078, -0.002); ei.rotation.z = -s * 0.1; head.add(ei);
+  }
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.04, 0.06); head.add(jaw);
+  sph(jaw, 0, -0.004, 0.036, 1, white, 0.024, 0.012, 0.045);
+  sph(jaw, 0, 0.003, 0.04, 1, pink, 0.015, 0.006, 0.032);
+  const tail = new THREE.Group(); tail.position.set(0, 0.34, -0.2); body.add(tail);
+  for (let k = 0; k < 11; k++) {
+    const t = k / 10, a = t * Math.PI * 0.85;
+    const c = new V3(0, 0.1 * Math.sin(a) + 0.01, -0.07 * Math.cos(a));
+    fluffBall(tail, 18, c, new V3(0.05, 0.045, 0.05).multiplyScalar(1 - 0.2 * t), 0.024, 0.036, RC, d => d.y > -0.1, true);
+    fluffBall(tail, 12, c.clone().add(new V3(0, -0.02, 0)), new V3(0.045, 0.035, 0.045), 0.022, 0.032, WC, d => d.y < -0.2, true);
+  }
+  const legs = [];
+  for (const [x, z] of [[-0.062, 0.12], [0.062, 0.12], [-0.066, -0.12], [0.066, -0.12]]) {
+    const g = new THREE.Group(); g.position.set(x, 0.18, z); body.add(g);
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.02, 0.18, 8), white); l.position.y = -0.09; l.castShadow = true; g.add(l);
+    sph(g, 0, -0.178, 0.012, 1, white, 0.028, 0.017, 0.038); legs.push(g);
+  }
+  return { root, body, head, jaw, tail, legs, hb: { y: 0.4, z: 0.2 } };
+}
+
+// ---------- snowman: throws snowballs ----------
+function buildSnowman() {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const snow = mat(0xf6f9ff, { roughness: 0.95 }), coal = mat(0x15151a, { roughness: 0.6 }), wood = mat(0x5a3a22, { roughness: 1 });
+  const U = new THREE.SphereGeometry(1, 14, 10), C = new THREE.CylinderGeometry(1, 1, 1, 14);
+  const sp = (x, y, z, r) => U.clone().scale(r, r, r).translate(x, y, z), cy = (x, y, z, r, h) => C.clone().scale(r, h, r).translate(x, y, z);
+  const sm = new THREE.Mesh(mergeGeos([sp(0, 0.3, 0, 0.3), sp(0, 0.72, 0, 0.22), sp(0, 1.03, 0, 0.16)]), snow); sm.castShadow = true; sm.receiveShadow = true; body.add(sm);
+  const cl = [];
+  for (const s of [-1, 1]) cl.push(sp(s * 0.055, 1.08, 0.14, 0.022));
+  for (let i = -2; i <= 2; i++) cl.push(sp(i * 0.04, 0.96 + (Math.abs(i) === 2 ? 0.02 : 0), 0.14, 0.012));
+  for (const y of [0.8, 0.72, 0.64]) cl.push(sp(0, y, Math.sqrt(0.22 * 0.22 - (y - 0.72) * (y - 0.72)), 0.025));
+  cl.push(cy(0, 1.1425, 0, 0.2, 0.025), cy(0, 1.235, 0, 0.12, 0.17));
+  const cm = new THREE.Mesh(mergeGeos(cl), coal); cm.castShadow = true; body.add(cm);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.2, 8), mat(0xff8a1c, { roughness: 0.6 })); nose.rotation.x = Math.PI / 2; nose.position.set(0, 1.02, 0.2); body.add(nose);
+  const sc = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 8, 18), mat(0xc8242c, { roughness: 0.9 })); sc.rotation.x = Math.PI / 2; sc.position.y = 0.86; body.add(sc);
+  const arms = [];
+  for (const s of [-1, 1]) {
+    const a = new THREE.Group(); a.position.set(s * 0.2, 0.78, 0); body.add(a);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.02, 0.55, 5), wood); st.position.set(s * 0.26, 0.04, 0); st.rotation.z = -s * 1.2; st.castShadow = true; a.add(st);
+    arms.push(a);
+  }
+  const ball = sph(arms[1], 0.55, 0.2, 0.05, 0.07, new THREE.MeshBasicMaterial({ color: 0xffffff })); ball.visible = false;
+  return { g, body, head: body, arms, ball };
+}
+function throwSnow(e) {
+  const toP = P.p.clone().sub(e.p), dist = Math.hypot(toP.x, toP.z);
+  const t = clamp(dist / 7, 0.4, 1.1), grav = 9;
+  const tx = P.p.x + P.vel.x * t * 0.6 + rand(-0.25, 0.25), tz = P.p.z + P.vel.z * t * 0.6 + rand(-0.25, 0.25), ty = P.p.y + 0.22;
+  const sx = e.p.x + Math.sin(e.face) * 0.3, sy = e.p.y + 1.0, sz = e.p.z + Math.cos(e.face) * 0.3;
+  const v = new V3((tx - sx) / t, (ty - sy + 0.5 * grav * t * t) / t, (tz - sz) / t);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.position.set(sx, sy, sz); scene.add(m);
+  projectiles.push({ m, p: new V3(sx, sy, sz), v, life: 3, grav, kind: 'snow', trail: 0xdfeaff, hitR: 0.27 });
+  sfx.snowThrow();
+}
+function aiSnowman(e, dt, toP, dist, dy) {
+  if (e.calm > 0) { e.calm -= dt; e.state = 'calm'; e.aggro = false; return wander(e, dt, 0.5); }
+  const face = () => { e.face = angLerp(e.face, Math.atan2(toP.x, toP.z), 7 * dt); };
+  if (e.state === 'wind') {
+    e.t -= dt; face(); moveEnemy(e, 0, 0, dt);
+    if (e.t <= 0) { throwSnow(e); e.state = 'chase'; e.cd = rand(1.5, 2.5); }
+    return 0;
+  }
+  e.state = 'chase';
+  if (dist > 6.5) return steer(e, P.p.x, P.p.z, e.speed, dt);
+  if (dist < 2.3) { const ux = -toP.x / (dist || 1), uz = -toP.z / (dist || 1); face(); moveEnemy(e, ux * e.speed * 0.9 * dt, uz * e.speed * 0.9 * dt, dt); if (e.cd <= 0 && dist > 1.2) { e.state = 'wind'; e.t = 0.5; } return e.speed * 0.9; }
+  face(); moveEnemy(e, 0, 0, dt);
+  if (e.cd <= 0) { e.state = 'wind'; e.t = 0.55; }
+  return 0;
+}
+
+// ---------- ice bat ----------
+function buildIceBat() {
+  const g = new THREE.Group(), pivot = new THREE.Group(); g.add(pivot);
+  const fur = mat(0x3d5f9c, { roughness: 0.7, emissive: 0x0e2a5a, emissiveIntensity: 0.5 }), icy = new THREE.MeshStandardMaterial({ color: 0xa8dcff, roughness: 0.2, transparent: true, opacity: 0.85, side: THREE.DoubleSide, emissive: 0x2a6aa0, emissiveIntensity: 0.4 });
+  sph(pivot, 0, 0.1, 0, 1, fur, 0.07, 0.065, 0.1);
+  const head = new THREE.Group(); head.position.set(0, 0.13, 0.1); pivot.add(head);
+  sph(head, 0, 0, 0, 0.05, fur);
+  for (const s of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.07, 4), fur); ear.position.set(s * 0.035, 0.05, -0.01); head.add(ear);
+    sph(head, s * 0.025, 0.012, 0.04, 0.011, new THREE.MeshBasicMaterial({ color: 0x66f6ff }));
+    const fang = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.035, 4), M.white2); fang.position.set(s * 0.014, -0.045, 0.035); fang.rotation.x = Math.PI; head.add(fang);
+  }
+  const wings = [];
+  for (const s of [-1, 1]) {
+    const w = new THREE.Group(); w.position.set(s * 0.06, 0.12, 0); pivot.add(w);
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.04); sh.lineTo(0.2, 0.12); sh.lineTo(0.4, 0.05); sh.lineTo(0.3, -0.02); sh.lineTo(0.26, -0.1); sh.lineTo(0.14, -0.04); sh.lineTo(0.06, -0.1); sh.lineTo(0, -0.06); sh.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), icy); m.scale.x = s; m.rotation.x = Math.PI / 2; w.add(m);
+    const bone = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.4, 4), fur); bone.rotation.z = -s * (Math.PI / 2 - 0.2); bone.position.set(s * 0.19, 0.07, 0); w.add(bone);
+    wings.push(w);
+  }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return { g, pivot, wings, head };
+}
+function bumpMove(e, dx, dz) {
+  const p = e.p, t = new V3(p.x + dx, p.y, p.z);
+  if (!insideSolid(t)) p.x = t.x;
+  t.set(p.x, p.y, p.z + dz); if (!insideSolid(t)) p.z = t.z;
+}
+function updateIceBat(e, dt, toP, dist, dy) {
+  e.fly = true;
+  const hid = playerHidden();
+  if (e.stun > 0) { e.stun -= dt; e.p.y = Math.max(0.06, e.p.y - 1.5 * dt); return 0; }
+  if (e.state === 'idle' || e.state === 'hang') {
+    e.state = 'hang'; e.p.y = lerp(e.p.y, e.hang, Math.min(1, dt * 3));
+    if (!hid && dist < 6.5 && Math.abs(dy) < 3.4 && lineOfSight(e.p.clone().setY(Math.max(0.2, e.p.y - 2.5)), P.p)) {
+      if (e.wakeT === undefined) e.wakeT = rand(0.1, 1.4);
+      e.wakeT -= dt; if (e.wakeT <= 0) { e.state = 'chase'; e.aggro = true; sfx.batScreech(); e.t = 0; e.wakeT = undefined; }
+    } else e.wakeT = undefined;
+    return 0;
+  }
+  if (hid || dist > 15) e.state = 'home';
+  if (e.state === 'home') {
+    const hx = e.home.x - e.p.x, hz = e.home.z - e.p.z, d = Math.hypot(hx, hz);
+    bumpMove(e, hx / (d || 1) * 3 * dt, hz / (d || 1) * 3 * dt); e.p.y = lerp(e.p.y, e.hang - 0.15, Math.min(1, dt * 2)); e.face = Math.atan2(hx, hz);
+    if (d < 0.4 && !hid) e.state = 'hang';
+    return 3;
+  }
+  if (e.state === 'retreat') {
+    e.t -= dt; const ux = -toP.x / (dist || 1), uz = -toP.z / (dist || 1);
+    bumpMove(e, ux * 3.6 * dt, uz * 3.6 * dt); e.p.y = Math.min(2.6, e.p.y + 1.2 * dt); e.face = Math.atan2(-ux, -uz);
+    if (e.t <= 0) e.state = 'chase';
+    return 3.6;
+  }
+  // chase: weave toward the player at head height, then bite
+  const ux = toP.x / (dist || 1), uz = toP.z / (dist || 1), wv = Math.sin(e.anim * 1.7) * 1.2;
+  bumpMove(e, (ux * 3.4 - uz * wv) * dt, (uz * 3.4 + ux * wv) * dt);
+  const ty = clamp(P.p.y + 0.2 + Math.sin(e.anim * 2.4) * 0.14, 0.08, 2.7); e.p.y = lerp(e.p.y, ty, Math.min(1, dt * 4));
+  e.face = angLerp(e.face, Math.atan2(toP.x, toP.z), 8 * dt);
+  if (dist < 0.45 && Math.abs(e.p.y - (P.p.y + 0.2)) < 0.4 && e.cd <= 0) { hurtPlayer(1, e.p); e.cd = 1.5; e.state = 'retreat'; e.t = 0.8; sfx.batScreech(); }
+  return 3.4;
+}
+
+// ---------- horse ----------
+function buildHorse(coatC, maneC, socks) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const coat = mat(coatC, { roughness: 0.7 }), mane = mat(maneC, { roughness: 0.9 }), dark = mat(0x1a1210, { roughness: 0.4 }), sock = mat(0xf2ece4, { roughness: 0.8 });
+  sph(body, 0, 0.88, 0, 1, coat, 0.3, 0.32, 0.64); sph(body, 0, 0.92, 0.5, 1, coat, 0.26, 0.29, 0.3); sph(body, 0, 0.93, -0.5, 1, coat, 0.27, 0.3, 0.3);
+  const neck = new THREE.Group(); neck.position.set(0, 1.04, 0.7); neck.rotation.x = 0.7; body.add(neck);
+  const nm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, 0.6, 10), coat); nm.position.y = 0.29; nm.castShadow = true; neck.add(nm);
+  const head = new THREE.Group(); head.position.set(0, 0.6, 0); head.rotation.x = -0.4; neck.add(head);
+  sph(head, 0, 0.02, 0.03, 1, coat, 0.1, 0.12, 0.17); sph(head, 0, -0.03, 0.2, 1, coat, 0.08, 0.085, 0.17); sph(head, 0, -0.04, 0.34, 1, dark, 0.065, 0.065, 0.08);
+  for (const s of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.12, 5), coat); ear.position.set(s * 0.06, 0.15, -0.04); head.add(ear);
+    sph(head, s * 0.095, 0.05, 0.1, 0.022, mat(0x050505, { roughness: 0.1 })); sph(head, s * 0.03, -0.04, 0.41, 0.012, mat(0x050505));
+  }
+  for (let i = 0; i < 9; i++) sph(neck, 0, 0.05 + i * 0.065, -0.14 - Math.sin(i * 0.4) * 0.02, 0.05, mane, 0.7, 1.2, 1.5);
+  sph(head, 0, 0.15, 0.08, 0.05, mane, 0.8, 1, 1.4);
+  const legs = [];
+  for (const [x, z] of [[-0.15, 0.5], [0.15, 0.5], [-0.15, -0.5], [0.15, -0.5]]) {
+    const l = new THREE.Group(); l.position.set(x, 0.66, z); body.add(l);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.34, 8), coat); up.position.y = -0.17; up.castShadow = true; l.add(up);
+    const lo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.32, 8), socks ? sock : coat); lo.position.y = -0.48; lo.castShadow = true; l.add(lo);
+    cyl(l, 0, -0.66, 0, 0.05, 0.055, 0.06, dark, 8); legs.push(l);
+  }
+  const tail = new THREE.Group(); tail.position.set(0, 1.08, -0.78); tail.rotation.x = 0.35; body.add(tail);
+  cyl(tail, 0, -0.62, 0, 0.07, 0.025, 0.62, mane, 6);
+  const blanket = new THREE.Group(); blanket.visible = false; body.add(blanket);
+  sph(blanket, 0, 1.19, 0.05, 1, mat(0xc8242c, { roughness: 0.8 }), 0.32, 0.05, 0.34); sph(blanket, 0, 1.17, 0.05, 1, mat(0xffd23f, { roughness: 0.6 }), 0.34, 0.03, 0.36);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return { g, body, neck, head, tail, legs, blanket };
+}
+
+// ---------- reindeer, Santa and the sleigh ----------
+function buildReindeer(nose) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const fur = mat(0x8a5a34, { roughness: 0.9 }), light = mat(0xe3d2b4, { roughness: 1 }), dark = mat(0x3a2414), ant = mat(0xcdb48a, { roughness: 0.7 });
+  sph(body, 0, 0.82, 0, 1, fur, 0.25, 0.27, 0.52); sph(body, 0, 0.72, 0.1, 1, light, 0.2, 0.14, 0.36);
+  const neck = new THREE.Group(); neck.position.set(0, 1.0, 0.5); neck.rotation.x = 0.55; body.add(neck);
+  const nm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 0.5, 8), fur); nm.position.y = 0.24; neck.add(nm);
+  const head = new THREE.Group(); head.position.set(0, 0.5, 0); head.rotation.x = -0.25; neck.add(head);
+  sph(head, 0, 0.02, 0.04, 1, fur, 0.09, 0.1, 0.14); sph(head, 0, -0.03, 0.18, 1, fur, 0.065, 0.07, 0.13);
+  sph(head, 0, -0.03, 0.3, nose ? 0.05 : 0.035, nose ? new THREE.MeshBasicMaterial({ color: 0xff2a2a }) : dark);
+  if (nose) glowSpr('rgba(255,40,40,1)', 0.5, 0, -0.03, 0.34, head, 0.9);
+  for (const s of [-1, 1]) {
+    sph(head, s * 0.08, 0.05, 0.08, 0.02, dark);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 5), fur); ear.position.set(s * 0.08, 0.1, -0.05); ear.rotation.z = -s * 0.9; head.add(ear);
+    const a0 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.34, 5), ant); a0.position.set(s * 0.07, 0.25, -0.04); a0.rotation.z = -s * 0.35; head.add(a0);
+    for (const k of [0.1, 0.22]) { const pr = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.16, 5), ant); pr.position.set(s * (0.1 + k * 0.5), 0.2 + k, -0.04); pr.rotation.z = -s * 1.0; head.add(pr); }
+  }
+  const legs = [];
+  for (const [x, z] of [[-0.13, 0.4], [0.13, 0.4], [-0.13, -0.4], [0.13, -0.4]]) {
+    const l = new THREE.Group(); l.position.set(x, 0.62, z); body.add(l);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.035, 0.62, 6), fur); up.position.y = -0.31; l.add(up); cyl(l, 0, -0.64, 0, 0.04, 0.045, 0.05, dark, 6); legs.push(l);
+  }
+  sph(body, 0, 0.98, -0.52, 0.07, light);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return { g, body, head, neck, legs };
+}
+function buildSantaFig() {
+  const g = new THREE.Group();
+  const red = mat(0xc8242c, { roughness: 0.8 }), white = mat(0xf8f8f8, { roughness: 1 }), skin = mat(0xf0c2a0, { roughness: 0.7 }), blk = mat(0x111111, { roughness: 0.4 });
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.85, 12), red); torso.position.y = 0.45; torso.castShadow = true; g.add(torso);
+  sph(g, 0, 0.55, 0.06, 1, red, 0.34, 0.3, 0.3);
+  box(-0.34, 0.34, 0.45, 0.55, -0.31, 0.31, blk, { parent: g });
+  box(-0.07, 0.07, 0.43, 0.57, 0.28, 0.33, mat(0xffd23f, { metalness: 0.7, roughness: 0.3 }), { parent: g });
+  const head = new THREE.Group(); head.position.y = 1.1; g.add(head);
+  sph(head, 0, 0, 0, 0.17, skin); sph(head, 0, -0.1, 0.07, 1, white, 0.19, 0.2, 0.15);
+  sph(head, 0, -0.01, 0.16, 0.03, mat(0xe8a08a)); sph(head, 0, 0.0, 0.14, 1, white, 0.13, 0.04, 0.05);
+  for (const s of [-1, 1]) { sph(head, s * 0.06, 0.05, 0.15, 0.015, blk); sph(head, s * 0.06, 0.1, 0.14, 1, white, 0.045, 0.014, 0.02); }
+  const hat = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.42, 12), red); hat.position.set(0, 0.28, -0.03); hat.rotation.x = -0.25; hat.castShadow = true; head.add(hat);
+  const trim = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 8, 18), white); trim.rotation.x = Math.PI / 2; trim.position.y = 0.12; head.add(trim);
+  sph(head, 0, 0.45, -0.12, 0.06, white);
+  const arms = [];
+  for (const s of [-1, 1]) {
+    const a = new THREE.Group(); a.position.set(s * 0.3, 0.85, 0); g.add(a);
+    const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.5, 8), red); sl.position.y = -0.25; sl.castShadow = true; a.add(sl);
+    sph(a, 0, -0.52, 0, 0.075, white); sph(a, 0, -0.6, 0, 0.065, blk); arms.push(a);
+  }
+  return { g, head, arms };
+}
+function buildSleigh() {
+  const g = new THREE.Group(), red = mat(0xc8242c, { roughness: 0.55 }), gold = mat(0xe8b830, { metalness: 0.8, roughness: 0.3 }), wood = mat(0x6a3a1c, { roughness: 0.6 });
+  box(-0.55, 0.55, 0.28, 0.5, -1.0, 0.95, red, { parent: g });
+  box(-0.58, -0.5, 0.5, 0.95, -1.0, 0.4, red, { parent: g }); box(0.5, 0.58, 0.5, 0.95, -1.0, 0.4, red, { parent: g });
+  box(-0.55, 0.55, 0.5, 1.2, -1.04, -0.94, red, { parent: g });
+  const front = sph(g, 0, 0.5, 0.95, 1, red, 0.56, 0.24, 0.2);
+  box(-0.57, 0.57, 0.46, 0.5, -1.02, 0.96, gold, { parent: g });
+  box(-0.5, 0.5, 0.5, 0.58, -0.55, 0.3, mat(0x8a1a22, { roughness: 1 }), { parent: g });
+  for (const s of [-1, 1]) {
+    box(s * 0.42 - 0.03, s * 0.42 + 0.03, 0.0, 0.3, -1.1, 1.0, gold, { parent: g });
+    const curl = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.03, 6, 14, Math.PI * 0.8), gold); curl.position.set(s * 0.42, 0.28, 1.0); curl.rotation.y = Math.PI / 2; curl.rotation.z = -0.1; g.add(curl);
+  }
+  // gifts piled at the back
+  for (const [x, z, c, s] of [[-0.3, -0.7, 0x2f7d5a, 0.3], [0.2, -0.75, 0x3a6ad0, 0.34], [0, -0.55, 0xffd23f, 0.22]]) box(x - s / 2, x + s / 2, 0.5, 0.5 + s, z - s / 2, z + s / 2, mat(c, { roughness: 0.6 }), { parent: g });
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+function buildSantaSleigh(x, z, yaw) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = yaw; snowG.add(g);
+  g.add(buildSleigh());
+  const fig = buildSantaFig(); fig.g.position.set(0, 0.4, -0.45); g.add(fig.g);
+  const reindeer = [], harn = mat(0x3a2414, { roughness: 1 });
+  for (let r = 0; r < 3; r++) for (const s of [-1, 1]) {
+    const d = buildReindeer(r === 0 && s === 1); d.g.position.set(s * 0.5, 0, 2.3 + r * 1.35); g.add(d.g); reindeer.push(d);
+  }
+  for (const s of [-1, 1]) box(s * 0.5 - 0.015, s * 0.5 + 0.015, 0.78, 0.8, 0.9, 4.9, harn, { parent: g });
+  box(-0.015, 0.015, 0.74, 0.76, 0.9, 4.9, harn, { parent: g });
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 5), mat(0x8a6a3a)); rope.visible = false; snowG.add(rope);
+  return { g, fig, reindeer, rope, pos: new V3(x, 0, z), yaw, y: 0, state: 'park', st: 0, wp: 0, bell: 0, sayT: 8, cheese: null, carry: null, figFree: false };
+}
+
+// ---------- building the snow world ----------
+function genForest() {
+  const pts = [], path = [[15, 9], [19, 4], [23, 2], [24, -2], [27, -4]];
+  const nearPath = (x, z) => { for (let i = 0; i < path.length - 1; i++) { const [ax, az] = path[i], [bx, bz] = path[i + 1]; const dx = bx - ax, dz = bz - az; const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1); if (Math.hypot(x - (ax + dx * t), z - (az + dz * t)) < 1.9) return true; } return false; };
+  let tries = 0;
+  while (pts.length < 150 && tries++ < 5000) {
+    const x = rand(13.5, 34.5), z = rand(-34.5, 12);
+    if (Math.hypot(x - 27, z + 4) < 5.4 || nearPath(x, z) || Math.hypot(x - 8, z + 26) < 9.5) continue;
+    if (pts.some(p => Math.hypot(p.x - x, p.z - z) < 2.3)) continue;
+    pts.push({ x, z, h: rand(4.2, 7.2) });
+  }
+  return pts;
+}
+const KEEP_CLEAR = [[-18, 16, 5], [-4, 24, 5], [-30, 4, 5], [-26, 26, 7], [-11, 6, 8.5], [8, 20, 3.5], [24, 18, 3.5], [-6, -8, 9], [-24, -14, 9.5], [8, -26, 9.5], [27, -4, 6]];
+const clearOf = (x, z, pad = 0) => !KEEP_CLEAR.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + pad);
+function buildSnowWorld() {
+  parent = snowG; const G = snowG;
+  box(-36, 36, -1.5, 0, -36, 36, M4.snow, { uv: 6, cast: false, col: true });
+  for (const [x0, x1, z0, z1] of [[-37, -36, -37, 37], [36, 37, -37, 37], [-37, 37, -37, -36], [-37, 37, 36, 37]]) addCol(x0, x1, -1, 14, z0, z1);
+  // mountains all around (merged into two meshes) + drifts (one instanced mesh)
+  const mGeo = [], cGeo = [];
+  for (let i = 0; i < 30; i++) {
+    const an = i / 30 * TAU + rand(-0.08, 0.08), rad = rand(48, 60), h = rand(14, 30), w = rand(9, 15), mx = Math.cos(an) * rad, mz = Math.sin(an) * rad;
+    mGeo.push(new THREE.ConeGeometry(w, h, 6).translate(mx, h / 2 - 1, mz)); cGeo.push(new THREE.ConeGeometry(w * 0.42, h * 0.38, 6).translate(mx, h * 0.81 - 1, mz));
+  }
+  G.add(new THREE.Mesh(mergeGeos(mGeo), new THREE.MeshStandardMaterial({ color: 0x6f7fa6, roughness: 1, flatShading: true })), new THREE.Mesh(mergeGeos(cGeo), M4.snowCap));
+  const mounds = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), M4.snow, 70), mq = new THREE.Quaternion(), mM = new THREE.Matrix4(); let nm = 0;
+  for (let i = 0; i < 70; i++) { const x = rand(-34, 34), z = rand(-34, 34); if (Math.hypot(x - L4.startPos.x, z - L4.startPos.z) < 5) continue; const sx = rand(0.8, 2.6); mM.compose(new V3(x, -0.02, z), mq, new V3(sx, rand(0.15, 0.4), sx * rand(0.8, 1.3))); mounds.setMatrixAt(nm++, mM); }
+  mounds.count = nm; mounds.receiveShadow = true; mounds.frustumCulled = false; G.add(mounds);
+  // start camp, igloos
+  L4.camp = buildCamp(-29.8, 24.2);
+  buildIgloo(-18, 16, { rug: 0x8a2b2b }); buildIgloo(-4, 24, { rug: 0x2b5a8a, roll: 0xc8242c }); buildIgloo(-30, 4, { rug: 0x3a6a3a, roll: 0xe0b030 });
+  addCarrotItem(-16.85, 0.45, 15.2); addCarrotItem(-4.3, 0.12, 22.65);
+  addCheese(-17.0, 0, 16.9); addCheese(-5.0, 0, 24.8); addCheese(-29.0, 0, 4.8);
+  // ice caves
+  const cA = buildIceCave(-24, -14), cB = buildIceCave(8, -26);
+  addCarrotItem(cA.carrot.x, cA.carrot.y, cA.carrot.z); addCarrotItem(cB.carrot.x, cB.carrot.y, cB.carrot.z);
+  addCheese(-27.4, 0, -19.8); addCheese(11.6, 0, -31.8); addCheese(-20.8, 0, -14.6, true, true); addCheese(4.8, 0, -26.6, true, true);
+  // horse paddock + hay
+  buildFence(-15, -7, 2, 10, -12.2, -9.8);
+  for (const [x, z] of [[-13.6, 8.6], [-8.6, 3.2]]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.5, 14), mat(0xd8b050, { roughness: 1 })); b.position.set(x, 0.25, z); b.castShadow = true; G.add(b); addCol(x - 0.4, x + 0.4, 0, 0.5, z - 0.4, z + 0.4); }
+  addCheese(-7.9, 0, 9.2);
+  // boulders (and what hides behind them)
+  addRock(-12, 20, 1.4, 1.0, 1.3, true, snowG, SNOW_ROCK, 0); addCheese(-12.2, 0, 21.9);
+  addRock(20, 14, 1.6, 1.1, 1.5, true, snowG, SNOW_ROCK, 0); addCarrotItem(21.9, 0.12, 15.0);
+  for (let i = 0; i < 16; i++) { const x = rand(-33, 33), z = rand(-33, 33); if (!clearOf(x, z, 1.5) || x > 12 || Math.hypot(x - L4.startPos.x, z - L4.startPos.z) < 6) continue; addRock(x, z, rand(0.8, 1.7), rand(0.6, 1.3), rand(0.8, 1.7), true, snowG, SNOW_ROCK, 0); }
+  addCheese(16.5, 0, 10.5); addCheese(-24, 0, -27); addCheese(30, 0, 30);
+  // trees: dense spruce forest in the north-east, a few lone ones elsewhere
+  addForest(genForest());
+  const lone = []; let tr = 0;
+  while (lone.length < 36 && tr++ < 600) { const x = rand(-33, 33), z = rand(-33, 33); if (x > 11 || !clearOf(x, z, 1.5) || Math.hypot(x - L4.startPos.x, z - L4.startPos.z) < 5 || lone.some(p => Math.hypot(p.x - x, p.z - z) < 3)) continue; lone.push({ x, z, h: rand(3.4, 5.6) }); }
+  addForest(lone);
+  // big decorated Christmas trees (Jack can bite these down)
+  for (const [x, z, h] of [[-31, 22, 8.5], [-12, 26.5, 8], [-22, 0, 9], [2, 7, 8.5], [14, 18, 9], [20, -18, 9.5], [-2, -27, 8.5], [12.5, -8, 9], [26, 26, 9]]) buildGiant(x, z, h);
+  // the hidden grove: a closed ring of giant trees around the sack
+  const sp = L4.sackPos, NR = 14;
+  for (let i = 0; i < NR; i++) { const a = i / NR * TAU + 0.1; buildGiant(sp.x + Math.cos(a) * 4.4, sp.z + Math.sin(a) * 4.4, rand(8, 9.6), { ring: true, half: 1.05, cx: sp.x, cz: sp.z }); }
+  L4.sack = buildSack(sp.x, sp.z);
+  // Santa's clearing deep in the forest
+  const sn = L4.santaPos; L4.santa = buildSantaSleigh(sn.x, sn.z, -0.59);
+  pointLight(G, sn.x, 3.2, sn.z + 1, 0xffd9a0, 6, 11);
+  for (const [dx, dz, h] of [[-4.4, 2.2, 8.5], [4.2, -3.2, 8]]) buildGiant(sn.x + dx, sn.z + dz, h);
+  // falling snow + starry sky
+  const NS = 900, pos = new Float32Array(NS * 3); L4.snowVel = new Float32Array(NS);
+  for (let i = 0; i < NS; i++) { pos[i * 3] = L4.startPos.x + rand(-22, 22); pos[i * 3 + 1] = rand(0, 16); pos[i * 3 + 2] = L4.startPos.z + rand(-22, 22); L4.snowVel[i] = rand(0.8, 1.8); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  L4.snowPts = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.85, depthWrite: false })); L4.snowPts.frustumCulled = false; G.add(L4.snowPts);
+  const stp = new Float32Array(700 * 3);
+  for (let i = 0; i < 700; i++) { const a = rand(0, TAU), y = rand(0.06, 1), r = Math.sqrt(1 - y * y) * 100; stp[i * 3] = Math.cos(a) * r; stp[i * 3 + 1] = y * 100; stp[i * 3 + 2] = Math.sin(a) * r; }
+  const stg = new THREE.BufferGeometry(); stg.setAttribute('position', new THREE.BufferAttribute(stp, 3));
+  L4.stars = new THREE.Group(); L4.stars.add(new THREE.Points(stg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.9 })));
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,252,235,1)'), transparent: true, depthWrite: false, fog: false })); moon.scale.set(26, 26, 1); moon.position.set(-55, 62, -70); L4.stars.add(moon);
+  G.add(L4.stars);
+}
+function setupSnow() {
+  hemi.color.set(0xb8ccff); hemi.groundColor.set(0xe6efff); hemi.intensity = 1.25;
+  sun.color.set(0xcfdcff); sun.intensity = 1.25;
+  sc.left = -9; sc.right = 9; sc.top = 9; sc.bottom = -9; sc.far = 40; sc.updateProjectionMatrix();
+  camera.far = 130; camera.updateProjectionMatrix();
+  scene.fog = new THREE.Fog(0x3b4d7e, 16, 78); scene.background = new THREE.Color(0x2c3a66);
+}
+function spawnLevel4() {
+  for (const [x, z] of [[-20, 8], [-14, 22], [-8, 12], [0, 14], [4, 28], [12, 24], [-26, -4], [-18, -6], [-12, -12], [-12, -4], [-4, -15], [2, -6], [6, 8], [16, 2], [22, 10], [30, 22], [-2, -20], [24, 26]]) new Enemy('snowman', x, 0, z, 0);
+  const bats = (cx, cz, list) => list.forEach(([dx, dz]) => { const hy = dz > 1.5 ? 2.4 : 2.95; const e = new Enemy('icebat', cx + dx, hy, cz + dz, 0); e.fly = true; e.hang = hy; e.state = 'hang'; });
+  bats(-24, -14, [[-3, -5], [3, -5.5], [-3.5, -1.5], [3.5, -2], [0, -3.2], [0, 3.5]]);
+  bats(8, -26, [[-3, -5.5], [3, -5.5], [-3.5, -2], [3.5, -1.5], [0, -3.5], [0, 4]]);
+  for (const [x, z, c, m, s] of [[-11, 6, 0x7a4a26, 0x2a1a10, false], [8, 20, 0xe8e2d8, 0x9a9488, false], [24, 18, 0x2a2222, 0x111111, true]]) {
+    const hp = buildHorse(c, m, s); hp.g.scale.setScalar(0.92); snowG.add(hp.g);
+    L4.horses.push({ ...hp, home: new V3(x, 0, z), bd: { p: new V3(x, 0, z), vy: 0, r: 0.4, h: 1.0, onGround: true, stepH: 0.1, foe: true }, face: rand(0, TAU), fed: false, wt: null, wtT: 0, walk: false, hoofT: 0 });
+  }
+}
+
+// ---------- horses ----------
+function nearHorse(maxD) { let best = null, bd = maxD; for (const h of L4.horses) { const d = Math.hypot(h.bd.p.x - P.p.x, h.bd.p.z - P.p.z); if (d < bd && Math.abs(h.bd.p.y - P.p.y) < 1.2) { bd = d; best = h; } } return best; }
+function feedHorse(h) {
+  L4.carrots--; h.fed = true; sfx.neigh(); sfx.cheese();
+  burst(new V3(h.bd.p.x, 1.5, h.bd.p.z), 18, 0xff4d6d, 1.5, 0.1, 1.1, -0.4);
+  toast('Hästen mumsar på moroten!', 2.2);
+  say('Tips', touch.on ? 'Tryck på Hoppa för att sitta upp på hästen.' : 'Tryck Mellanslag för att hoppa upp på hästens rygg.', 3.6);
+  updateHUD();
+}
+function mountHorse(h) {
+  L4.mode = 'horse'; L4.ride = h; P.sleep = false; L4.camPrev = camDist; camDist = Math.max(camDist, 3.3);
+  P.body.p.x = h.bd.p.x; P.body.p.z = h.bd.p.z; sfx.neigh();
+  toast(touch.on ? 'Du rider! Tryck på knappen för att kliva av' : 'Du rider! Tryck X för att kliva av', 2.2); updateHUD();
+}
+function boardSleigh() {
+  const S = L4.santa; L4.mode = 'sleigh'; S.state = 'search'; S.st = 0; S.sayT = 7; S.wp = 0;
+  L4.camPrev = camDist; camDist = 4.6; P.sleep = false; P.vel.set(0, 0, 0); P.kb.set(0, 0, 0);
+  sfx.hoho(); sfx.bell(1);
+  say('Tomten', 'Ho ho ho! Håll i dig! Nu flyger vi och letar efter den röda osten!', 3.6, true); updateHUD();
+}
+function l4TryMount() {
+  if (L4.mode !== 'walk' || !P.body.onGround) return false;
+  const h = nearHorse(1.9);
+  if (h && h.fed) { mountHorse(h); return true; }
+  const S = L4.santa;
+  if (S && S.state === 'park' && Math.hypot(P.p.x - S.pos.x, P.p.z - S.pos.z) < 3.4) { boardSleigh(); return true; }
+  return false;
+}
+function leaveRide() {
+  if (L4.mode === 'horse') {
+    const h = L4.ride; L4.mode = 'walk'; L4.ride = null; camDist = L4.camPrev;
+    h.bd.p.set(P.p.x, 0, P.p.z); h.home.copy(h.bd.p);
+    const rx = Math.cos(P.face), rz = -Math.sin(P.face);
+    for (const [k, d] of [[1, 0.95], [-1, 0.95], [0, -1.0], [0, 1.0]]) {
+      const nx = P.p.x + (k ? rx * k : Math.sin(P.face)) * d, nz = P.p.z + (k ? rz * k : Math.cos(P.face)) * d;
+      const old = P.body.p.clone(); P.body.p.x = nx; P.body.p.z = nz; if (freeAt(P.body, P.body.p.y)) break; P.body.p.copy(old);
+    }
+    toast('Du klev av hästen', 1.2);
+  } else if (L4.mode === 'sleigh') {
+    const S = L4.santa; L4.mode = 'walk'; camDist = L4.camPrev;
+    let placed = false;
+    for (let r = 0; r < 9 && !placed; r += 0.6) for (let k = 0; k < 8 && !placed; k++) { const a = k / 8 * TAU; P.body.p.set(S.pos.x + Math.cos(a) * r, 0, S.pos.z + Math.sin(a) * r); if (freeAt(P.body, 0)) placed = true; }
+    P.body.vy = 0; P.vel.set(0, 0, 0); S.state = 'landing'; S.st = 0;
+    say('Tomten', 'Ho ho ho! Säg till om du vill åka mer!', 2.8, true);
+  }
+  updateHUD();
+}
+function l4Interact() {
+  if (game.state !== 'playing') return;
+  if (L4.mode === 'horse') { leaveRide(); return; }
+  if (L4.mode === 'sleigh') { const S = L4.santa; if (S.state === 'search' || S.state === 'approach') leaveRide(); else toast('Vänta, tomten hämtar osten!', 1.4); return; }
+  if (!l4TryMount()) toast('Här finns inget att rida på', 1);
+}
+function l4JumpHook() {
+  if (L4.mode === 'sleigh') return true;
+  if (L4.mode === 'walk' && P.jumpBuf > 0 && P.body.onGround) return l4TryMount();
+  return false;
+}
+function updateHorses(dt) {
+  const t = performance.now() / 1000;
+  for (const h of L4.horses) {
+    const riding = L4.ride === h; let spd = 0, dp = 0;
+    if (riding) { h.bd.p.copy(P.p); h.face = P.face; spd = Math.hypot(P.vel.x, P.vel.z); }
+    else {
+      dp = Math.hypot(P.p.x - h.bd.p.x, P.p.z - h.bd.p.z);
+      h.wtT -= dt;
+      if (h.wtT <= 0) { h.wt = new V3(h.home.x + rand(-2.5, 2.5), 0, h.home.z + rand(-2.5, 2.5)); h.wtT = rand(3, 7); h.walk = Math.random() < 0.55; }
+      if (h.walk && h.wt) {
+        const dx = h.wt.x - h.bd.p.x, dz = h.wt.z - h.bd.p.z, d = Math.hypot(dx, dz);
+        if (d > 0.3) { h.face = angLerp(h.face, Math.atan2(dx, dz), 3 * dt); spd = 0.9; moveBody(h.bd, Math.sin(h.face) * spd * dt, Math.cos(h.face) * spd * dt, dt); } else { h.walk = false; moveBody(h.bd, 0, 0, dt); }
+      } else { moveBody(h.bd, 0, 0, dt); if (dp < 4) h.face = angLerp(h.face, Math.atan2(P.p.x - h.bd.p.x, P.p.z - h.bd.p.z), 2 * dt); }
+      if (L4.mode === 'walk' && dp < 0.8 && dp > 1e-3) { const k = (0.8 - dp); axisMove(P.body, 'x', (P.p.x - h.bd.p.x) / dp * k); axisMove(P.body, 'z', (P.p.z - h.bd.p.z) / dp * k); }
+      if (L4.mode === 'walk' && !h.fed && dp < 1.9) {
+        if (L4.carrots > 0) feedHorse(h);
+        else if (L4.hintCd <= 0) { L4.hintCd = 4; sfx.neigh(); toast('Hästen vill ha en morot. Leta efter en!', 2.4); }
+      }
+    }
+    h.g.position.set(h.bd.p.x, h.bd.p.y, h.bd.p.z); h.g.rotation.y = h.face;
+    h.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * (4 + spd * 2.2) + (i === 0 || i === 3 ? 0 : Math.PI)) * Math.min(0.85, spd * 0.28); });
+    h.hoofT -= dt; if (riding && spd > 3.5 && h.hoofT <= 0 && P.body.onGround) { sfx.hoof(); h.hoofT = 0.2; }
+    const graze = !riding && !h.walk && dp > 3.5;
+    h.neck.rotation.x = lerp(h.neck.rotation.x, graze ? 2.0 : 0.7, Math.min(1, dt * 3)); h.head.rotation.x = lerp(h.head.rotation.x, graze ? -1.0 : -0.4, Math.min(1, dt * 3));
+    h.tail.rotation.z = Math.sin(t * 2 + h.face) * 0.15; h.blanket.visible = h.fed;
+  }
+  // trampling: a galloping rider runs over small enemies
+  if (L4.mode === 'horse' && Math.hypot(P.vel.x, P.vel.z) > 3.4) {
+    for (const e of aliveFoes()) {
+      e.tCd = (e.tCd || 0) - dt;
+      if (e.fly || e.tCd > 0 || Math.hypot(e.p.x - P.p.x, e.p.z - P.p.z) > e.r + 0.55) continue;
+      e.tCd = 0.8; e.damage(2, new V3(P.vel.x, 0, P.vel.z).normalize(), 5); sfx.hit();
+    }
+  }
+}
+
+// ---------- Santa, his sleigh and the sack ----------
+const SANTA_LINES = ['Ho ho ho! Vi flyger genom natten!', 'Renarna känner doften av ost. Håll utkik efter en säck!', 'Titta nedåt! Ser du någon säck bland granarna?', 'Hmm… en säck med en stor röd ost. Den måste vara här någonstans.'];
+function seatWorld() { const S = L4.santa; return new V3(S.pos.x + Math.sin(S.yaw) * 0.25, S.y + 0.6, S.pos.z + Math.cos(S.yaw) * 0.25); }
+function setBeam(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); }
+function figSeat(S) { return new V3(S.pos.x - Math.sin(S.yaw) * 0.45, S.y + 0.4, S.pos.z - Math.cos(S.yaw) * 0.45); }
+function detachFig(S) {
+  S.figFree = true; S.g.remove(S.fig.g); snowG.add(S.fig.g); S.figStart = figSeat(S); S.fig.g.position.copy(S.figStart); S.fig.g.rotation.y = S.yaw; S.rope.visible = true;
+}
+function attachFig(S) { snowG.remove(S.fig.g); S.g.add(S.fig.g); S.fig.g.position.set(0, 0.4, -0.45); S.fig.g.rotation.y = 0; S.figFree = false; S.rope.visible = false; }
+function openSack() {
+  L4.sackOpen = true; const s = L4.sack; s.tuft.visible = false; s.flap.visible = true; sfx.gate();
+  burst(new V3(s.p.x, 0.9, s.p.z), 40, 0xffe080, 3, 0.1, 1, 1); burst(new V3(s.p.x, 0.9, s.p.z), 24, 0xff4d4d, 2, 0.08, 1, 1);
+}
+function winLevel4() {
+  if (L4.won) return; L4.won = true; game.won = true;
+  sfx.win(); sfx.cheese(); sfx.bell(1); sfx.hoho();
+  P.hearts = P.maxHearts; toast('God jul!', 3.2); say('Tomten', 'God jul!', 3.6, true);
+  for (let i = 0; i < 70; i++) fxGlow.spawn(P.p.clone().setY(P.p.y + 0.4), new V3(rand(-1.5, 1.5), rand(1, 3.5), rand(-1.5, 1.5)), [0xff4d6d, 0xffd23f, 0x3ff0ff, 0x7ee08a, 0xffffff][i % 5], 0.1, 1.6, 2);
+  updateHUD(); endGame(true);
+}
+function updateSanta(dt) {
+  const S = L4.santa; if (!S) return;
+  S.st += dt; const t = performance.now() / 1000;
+  const flying = S.state !== 'park';
+  S.reindeer.forEach((r, i) => {
+    r.legs.forEach((l, j) => { l.rotation.x = flying ? Math.sin(t * 8 + i * 0.6 + (j % 2 ? Math.PI : 0)) * 0.75 : 0; });
+    r.head.rotation.x = -0.25 + (flying ? Math.sin(t * 4 + i) * 0.05 : (Math.sin(t * 0.6 + i * 2.1) > 0.7 ? 0.5 : 0));
+  });
+  if (flying && S.state !== 'landing') { S.bell -= dt; if (S.bell <= 0) { S.bell = 1.2; sfx.bell(0.35); } }
+  S.fig.arms[0].rotation.z = -(Math.sin(t * 3) * 0.2 + (S.figFree ? 1.2 : 0.1)); S.fig.arms[1].rotation.z = Math.sin(t * 3 + 1) * 0.2 + (S.figFree ? 1.2 : 0.1);
+  const hold = () => { S.y = lerp(S.y, 12 + Math.sin(t * 1.3) * 0.25, 1 - Math.exp(-dt * 1.6)); S.yaw += dt * 0.15; };
+  switch (S.state) {
+    case 'park': {
+      S.y = 0; const d = Math.hypot(P.p.x - S.pos.x, P.p.z - S.pos.z);
+      S.fig.head.rotation.y = d < 10 ? clamp(Math.atan2(P.p.x - S.pos.x, P.p.z - S.pos.z) - S.yaw, -1, 1) : 0;
+      if (!L4.foundSanta && d < 9) {
+        L4.foundSanta = true; sfx.hoho();
+        say('Tomten', 'Ho ho ho! En liten hund mitt i granskogen! Vill du ha hjälp att leta?', 3.6, true);
+        say('Tomten', touch.on ? 'Tryck på Hoppa nära släden så flyger vi!' : 'Hoppa upp i släden med Mellanslag så flyger vi!', 3.4, true); updateHUD();
+      } else if (!L4.foundSanta && d < 26) {
+        L4.bellT -= dt; if (L4.bellT <= 0) { L4.bellT = 2.4; sfx.bell(clamp(1 - d / 26, 0.1, 0.8)); if (!L4.heardBells) { L4.heardBells = true; toast('Bjällror! Tomten måste vara nära…', 2.4); } }
+      }
+      break;
+    }
+    case 'search': {
+      const w = L4.tour[S.wp % L4.tour.length], dx = w[0] - S.pos.x, dz = w[1] - S.pos.z;
+      if (Math.hypot(dx, dz) < 4) S.wp++;
+      S.yaw = angLerp(S.yaw, Math.atan2(dx, dz), Math.min(1, dt * 1.1));
+      const sp = 7.5 * Math.min(1, S.st / 2.2);
+      S.pos.x = clamp(S.pos.x + Math.sin(S.yaw) * sp * dt, -33, 33); S.pos.z = clamp(S.pos.z + Math.cos(S.yaw) * sp * dt, -33, 33);
+      S.y = lerp(S.y, 8.5, 1 - Math.exp(-dt * 0.9));
+      S.sayT -= dt; if (S.sayT <= 0) { S.sayT = 11; say('Tomten', SANTA_LINES[(Math.random() * SANTA_LINES.length) | 0], 3.4, true); }
+      if (!L4.sackOpen && Math.hypot(S.pos.x - L4.sackPos.x, S.pos.z - L4.sackPos.z) < 11) { S.state = 'approach'; S.st = 0; sfx.hoho(); say('Tomten', 'Där! Jag ser en säck mitt bland granarna! Vi flyger dit!', 3.4, true); }
+      break;
+    }
+    case 'approach': {
+      const dx = L4.sackPos.x - S.pos.x, dz = L4.sackPos.z - S.pos.z, d = Math.hypot(dx, dz);
+      S.yaw = angLerp(S.yaw, Math.atan2(dx, dz), Math.min(1, dt * 2.4));
+      const step = Math.min(Math.min(7.5, 1.2 + d * 1.1) * dt, d);
+      if (d > 0.02) { S.pos.x += dx / d * step; S.pos.z += dz / d * step; }
+      S.y = lerp(S.y, 12, 1 - Math.exp(-dt * 1.4));
+      if (d < 0.7 && Math.abs(S.y - 12) < 0.7) { S.state = 'lower'; S.st = 0; detachFig(S); say('Tomten', 'Jag firar mig ner med repet och hämtar osten åt dig!', 3.4, true); }
+      break;
+    }
+    case 'lower': {
+      hold(); const k = clamp(S.st / 2.8, 0, 1), e = k * k * (3 - 2 * k), sp = L4.sackPos;
+      S.fig.g.position.set(lerp(S.figStart.x, sp.x + 0.55, e), lerp(S.figStart.y, 0.02, e), lerp(S.figStart.z, sp.z + 0.45, e)); S.fig.g.rotation.y = Math.atan2(-0.55, -0.45);
+      if (k >= 1) { S.state = 'take'; S.st = 0; openSack(); S.cheese = buildRedCheese(); S.cheese.g.scale.setScalar(0.01); snowG.add(S.cheese.g); }
+      break;
+    }
+    case 'take': {
+      hold(); const k = clamp(S.st / 1.8, 0, 1), sp = L4.sackPos;
+      S.cheese.g.scale.setScalar(Math.max(0.01, k * 0.75)); S.cheese.g.position.set(sp.x, 0.5 + k * 1.0, sp.z); S.cheese.g.rotation.y += dt * 3;
+      if (k >= 1) { S.state = 'rise'; S.st = 0; S.figFrom = S.fig.g.position.clone(); say('Tomten', 'Ho ho ho! En jättestor röd ost!', 3, true); sfx.hoho(); }
+      break;
+    }
+    case 'rise': {
+      hold(); const k = clamp(S.st / 2.8, 0, 1), e = k * k * (3 - 2 * k), to = figSeat(S);
+      S.fig.g.position.lerpVectors(S.figFrom, to, e); S.fig.g.rotation.y = lerp(Math.atan2(-0.55, -0.45), S.yaw, e);
+      S.cheese.g.position.copy(S.fig.g.position).add(new V3(0, 1.6, 0)); S.cheese.g.rotation.y += dt * 3;
+      if (k >= 1) { attachFig(S); S.state = 'gift'; S.st = 0; S.giftFrom = S.cheese.g.position.clone(); }
+      break;
+    }
+    case 'gift': {
+      hold(); const k = clamp(S.st / 1.1, 0, 1), to = seatWorld().add(new V3(0, 0.6, 0));
+      S.cheese.g.position.lerpVectors(S.giftFrom, to, k).y += Math.sin(k * Math.PI) * 0.7; S.cheese.g.scale.setScalar(0.75 - 0.4 * k); S.cheese.g.rotation.y += dt * 6;
+      if (k >= 1) { snowG.remove(S.cheese.g); S.cheese = null; S.state = 'done'; S.st = 0; winLevel4(); }
+      break;
+    }
+    case 'done': { S.y = lerp(S.y, 11 + Math.sin(t * 1.3) * 0.3, 1 - Math.exp(-dt * 1.5)); S.yaw += dt * 0.2; break; }
+    case 'landing': { S.y = lerp(S.y, 0, 1 - Math.exp(-dt * 1.6)); if (S.y < 0.06) { S.y = 0; S.state = 'park'; } break; }
+  }
+  S.g.position.set(S.pos.x, S.y + (flying ? Math.sin(t * 1.7) * 0.12 : 0), S.pos.z); S.g.rotation.y = S.yaw;
+  if (S.rope.visible) setBeam(S.rope, new V3(S.pos.x, S.y + 0.6, S.pos.z), S.fig.g.position.clone().add(new V3(0, 1.2, 0)));
+}
+function updateSack(dt) {
+  const s = L4.sack; if (!s) return; const t = performance.now() / 1000;
+  if (!L4.sackOpen && L4.mode === 'walk' && Math.hypot(P.p.x - s.p.x, P.p.z - s.p.z) < 0.85 && P.p.y < 1) {
+    openSack();
+    const g = buildRedCheese(); g.g.position.set(s.p.x, 0.8, s.p.z); snowG.add(g.g);
+    L4.big = { ...g, p: new V3(s.p.x, 0.8, s.p.z), v: new V3(rand(-1, 1) * 1.2, 6.5, rand(-1, 1) * 1.2), landed: false };
+    toast('Du hittade säcken! Den stora röda osten!', 2.8); say(CHARS[L3.char].name, 'Där är den! Den stora röda osten! Nu tar jag den!', 3, false); updateHUD();
+  }
+  const big = L4.big; if (!big) return;
+  if (!big.landed) {
+    big.v.y -= 12 * dt; big.p.addScaledVector(big.v, dt);
+    if (big.p.y <= 0 && big.v.y < 0) { big.p.y = 0; big.landed = true; sfx.thud(); burst(big.p.clone().setY(0.2), 30, 0xff6a6a, 2.5, 0.1, 0.8, 2); }
+    big.g.rotation.y += dt * 6; big.g.position.copy(big.p);
+  } else { big.g.rotation.y += dt * 1.2; big.g.position.set(big.p.x, 0.05 + Math.sin(t * 2.5) * 0.05, big.p.z); big.glow.scale.setScalar(2.4 + Math.sin(t * 5) * 0.25); }
+  if (big.landed && !game.won && Math.hypot(P.p.x - big.p.x, P.p.z - big.p.z) < 0.9 && P.p.y < 1) { big.g.parent && big.g.parent.remove(big.g); L4.big = null; winLevel4(); }
+}
+
+// ---------- Jack can talk ----------
+const dirWord = (x, z) => { const a = Math.atan2(x - P.p.x, -(z - P.p.z)); return ['norr', 'nordost', 'öster', 'sydost', 'söder', 'sydväst', 'väster', 'nordväst'][((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8]; };
+function jackTalk() {
+  if (L4.talkCd > 0 || L3.char !== 'jack') return; L4.talkCd = TALK_CD; sfx.talk();
+  const sm = enemies.filter(e => e.alive && e.type === 'snowman' && e.p.distanceTo(P.p) < 5);
+  const h = nearHorse(4), S = L4.santa;
+  if (sm.length) {
+    say('Jack', ['Hej snögubbar! Vi kan väl vara vänner? Sluta kasta bollar!', 'Vänta! Jag är ingen fiende, jag letar bara efter en ost!'][(Math.random() * 2) | 0], 3);
+    say('Snögubbe', 'Okej då… men bara en liten stund!', 2.6);
+    for (const e of sm) { e.calm = 8; e.aggro = false; e.state = 'calm'; }
+    toast('Snögubbarna lugnar sig…', 2);
+  } else if (h) {
+    say('Jack', 'Hej häst! Vet du var det finns en morot?', 2.6);
+    if (h.fed) say('Hästen', 'Gnägg! Hoppa upp på min rygg, så galopperar vi!', 3);
+    else {
+      let best = null, bd = Infinity; for (const c of L4.carrotItems) { if (c.taken) continue; const d = c.p.distanceTo(P.p); if (d < bd) { bd = d; best = c; } }
+      say('Hästen', best ? `Gnägg! Jag luktar en morot åt ${dirWord(best.p.x, best.p.z)}, ungefär ${Math.round(bd)} meter bort.` : 'Gnägg! Jag har ätit upp alla morötter…', 3.4);
+    }
+  } else if (S && S.state === 'park' && Math.hypot(P.p.x - S.pos.x, P.p.z - S.pos.z) < 7) {
+    say('Jack', 'Hej tomten! Kan du hjälpa mig hitta den stora röda osten?', 3);
+    say('Tomten', 'Ho ho ho! Hoppa upp i släden, så flyger vi och letar!', 3, true);
+  } else if (!L4.foundSanta) say('Jack', `Jag hör bjällror åt ${dirWord(L4.santaPos.x, L4.santaPos.z)}… tomten måste gömma sig i granskogen!`, 3.6);
+  else if (!L4.sackOpen) say('Jack', `Säcken är nog gömd i en sluten ring av stora julgranar, åt ${dirWord(L4.sackPos.x, L4.sackPos.z)}. Jag kan bita ner en gran!`, 3.8);
+  else say('Jack', 'Nu tar vi osten!', 2);
+}
+
+// ---------- per-frame level update ----------
+function updateSnowfall(dt) {
+  const pts = L4.snowPts; if (!pts) return;
+  const a = pts.geometry.attributes.position, p = a.array, sv = L4.snowVel, t = performance.now() / 1000, cx = P.p.x, cz = P.p.z;
+  for (let i = 0; i < sv.length; i++) {
+    let x = p[i * 3] + (Math.sin(t * 0.7 + i) * 0.25 + 0.35) * dt, y = p[i * 3 + 1] - sv[i] * dt, z = p[i * 3 + 2];
+    if (y < 0) { y += 15 + Math.random(); x = cx + rand(-22, 22); z = cz + rand(-22, 22); }
+    if (x - cx > 22) x -= 44; else if (x - cx < -22) x += 44; if (z - cz > 22) z -= 44; else if (z - cz < -22) z += 44;
+    p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z;
+  }
+  a.needsUpdate = true;
+}
+function updateLevel4(dt) {
+  const t = performance.now() / 1000;
+  L4.talkCd -= dt; L4.hintCd -= dt;
+  updateSnowfall(dt); if (L4.stars) L4.stars.position.copy(camera.position);
+  if (L4.camp) { const f = L4.camp.userData.flames; f[0].scale.y = 1 + Math.sin(t * 13) * 0.18; f[1].scale.y = 1 + Math.sin(t * 17 + 1) * 0.2; }
+  updateGiants(dt); updateHorses(dt); updateSanta(dt); updateSack(dt);
+  // carrots
+  for (const c of L4.carrotItems) {
+    if (c.taken) continue;
+    c.spin += dt * 1.5; c.g.rotation.y = c.spin; c.g.position.y = c.p.y + Math.sin(t * 2.5 + c.spin) * 0.015;
+    if (c.glow.visible) c.glow.scale.setScalar(0.65 + Math.sin(t * 6) * 0.12);
+    if (L4.mode === 'sleigh') continue;
+    if (Math.hypot(c.p.x - P.p.x, c.p.z - P.p.z) < 0.5 && Math.abs(c.p.y - P.p.y) < 0.8) {
+      c.taken = true; c.g.parent.remove(c.g); L4.carrots++; sfx.cheese(); burst(c.p.clone().setY(c.p.y + 0.1), 14, 0xff9a2a, 2, 0.07, 0.6, 2);
+      if (sniffTarget === c) { sniffTarget = null; sniffTimer = 0; }
+      toast('Du hittade en morot! Mata en häst med den.', 2.2); updateHUD();
+    }
+  }
+  // checkpoints in igloos and cave mouths
+  for (const q of L4.igloos) if (!q.seen && Math.hypot(P.p.x - q.x, P.p.z - q.z) < 1.6 && P.p.y < 0.6) { q.seen = true; game.checkpoint.copy(q.cp); toast('Det är varmt och skönt i iglon. Checkpoint!', 2); }
+  for (const q of L4.caves) if (!q.seen && Math.hypot(P.p.x - q.x, P.p.z - (q.z + 3.6)) < 1.3 && P.p.y < 0.6) { q.seen = true; game.checkpoint.copy(q.cp); toast('Checkpoint vid grottans mynning!', 2); }
+  // keep the camera inside small rooms (igloos)
+  const inIgl = L4.mode === 'walk' && L4.igloos.some(q => Math.hypot(P.p.x - q.x, P.p.z - q.z) < 2.0);
+  if (inIgl && !L4.inIgl) L4.camSave = camDist;
+  if (inIgl) { camDist = Math.min(camDist, 1.35); pitch = Math.max(pitch, 0.55); } else if (L4.inIgl) camDist = L4.camSave || 2.3;
+  L4.inIgl = inIgl;
+  // hints
+  let hint = '';
+  const key = touch.on ? 'knappen' : 'X';
+  if (L4.mode === 'horse') hint = `Du rider! Tryck ${key} för att kliva av. Galoppera över snögubbar!`;
+  else if (L4.mode === 'sleigh') hint = L4.santa.state === 'search' ? `Tomten flyger och letar efter säcken… ${touch.on ? 'Knappen' : 'X'} = hoppa av` : '';
+  else {
+    const h = nearHorse(3), S = L4.santa;
+    if (h && h.fed) hint = touch.on ? 'Tryck på Hoppa för att sitta upp på hästen' : 'Tryck Mellanslag för att sitta upp på hästen';
+    else if (h && !h.fed) hint = 'Hästen vill ha en morot. Leta efter en!';
+    else if (S && S.state === 'park' && Math.hypot(P.p.x - S.pos.x, P.p.z - S.pos.z) < 3.8) hint = touch.on ? 'Tryck på Hoppa för att hoppa in i släden' : 'Tryck Mellanslag för att hoppa in i släden';
+    else if (L3.char === 'jack') { const g = L4.giants.find(g => !g.dead && Math.hypot(g.x - P.p.x, g.z - P.p.z) < 3.2); if (g) hint = touch.on ? 'Tryck på Bit för att bita ner granen' : 'Bit (J / vänsterklick) för att bita ner granen'; }
+    if (!hint && L4.big && L4.big.landed) hint = 'Spring fram till den stora röda osten!';
+  }
+  $('hint').textContent = hint;
+  // touch action button
+  if (touch.on) { const near = L4.mode !== 'walk' || nearHorse(3)?.fed; $('tbAct').hidden = !near; $('tbAct').textContent = L4.mode === 'horse' ? 'Kliv av' : L4.mode === 'sleigh' ? 'Hoppa av' : 'Sitt upp'; }
+}
+function animateEnemy4(e, spd, dt) {
+  const p = e.parts, a = e.anim;
+  if (e.type === 'snowman') {
+    const moving = spd > 0.3, wind = e.state === 'wind', calm = e.state === 'calm', k = Math.min(1, dt * 10);
+    p.body.position.y = moving ? Math.abs(Math.sin(a * 1.5)) * 0.05 : 0; p.body.rotation.z = moving ? Math.sin(a * 1.5) * 0.06 : 0;
+    p.arms[1].rotation.z = wind ? lerp(p.arms[1].rotation.z, 1.9, k) : calm ? Math.sin(a * 3) * 0.5 + 1.2 : lerp(p.arms[1].rotation.z, 0, k);
+    p.arms[0].rotation.z = calm ? -(Math.sin(a * 3 + 1) * 0.5 + 1.2) : lerp(p.arms[0].rotation.z, 0, k);
+    p.ball.visible = wind;
+  }
+  if (e.type === 'icebat') {
+    const hang = e.state === 'hang', flap = Math.sin(a * 5) * 0.9;
+    p.pivot.rotation.x = lerp(p.pivot.rotation.x, hang ? Math.PI : 0, Math.min(1, dt * 6));
+    p.wings[0].rotation.z = hang ? -1.4 : -flap; p.wings[1].rotation.z = hang ? 1.4 : flap;
+    p.head.rotation.x = hang ? 0.2 : 0;
+  }
+}
+function onEnemyDeath4(e) {
+  if (e.type === 'snowman') {
+    sfx.splat(); burst(e.p.clone().setY(e.p.y + 0.6), 40, 0xffffff, 3, 0.16, 0.9, 3, fxDust);
+    if (Math.random() < 0.45) { addCarrotItem(e.p.x, 0.12, e.p.z); toast('Snögubben tappade sin morotsnäsa!', 1.8); }
+  }
+}
+function l4Post(dt) {
+  const b = P.body;
+  if (L4.mode === 'horse' && L4.ride) {
+    vivvi.root.position.set(b.p.x, b.p.y + 1.1, b.p.z);
+    vivvi.legs.forEach((l, i) => { l.rotation.x = i < 2 ? -1.0 : 1.0; }); vivvi.body.rotation.x = 0;
+  } else if (L4.mode === 'sleigh') {
+    const s = seatWorld(); b.p.copy(s); b.vy = 0; b.onGround = true; P.vel.set(0, 0, 0); P.kb.set(0, 0, 0); P.face = L4.santa.yaw;
+    vivvi.root.position.copy(s); vivvi.root.rotation.y = P.face; vivvi.root.visible = true;
+    vivvi.legs.forEach((l, i) => { l.rotation.x = i < 2 ? -1.2 : 1.2; }); vivvi.body.rotation.x = 0;
+  }
+}
+function loseLife4() {
+  if (L4.mode !== 'walk') { const m = L4.mode; if (m === 'horse') { const h = L4.ride; L4.mode = 'walk'; L4.ride = null; camDist = L4.camPrev; h.bd.p.set(h.home.x, 0, h.home.z); } else { const S = L4.santa; L4.mode = 'walk'; camDist = L4.camPrev; S.state = 'landing'; S.st = 0; } }
+  P.body.p.copy(game.checkpoint);
+}
+function hud4() {
+  const foes = enemies.filter(e => e.alive && (e.type === 'snowman' || e.type === 'icebat')).length;
+  $('cheeseStat').innerHTML = `${CHEESE} ${game.cheeseFound} / ${game.cheeseTotal} <span style="color:#ff9d4a">· ${CARROT} ${L4.carrots}</span>`;
+  $('foeStat').innerHTML = `${FOE} ${foes} kvar`;
+  let obj;
+  if (game.won) obj = 'God jul! Den stora röda osten är hittad!';
+  else if (L4.big) obj = '<b>Ta den stora röda osten!</b>';
+  else if (L4.mode === 'sleigh') obj = '<b>Åk med tomten</b> och leta efter säcken med den röda osten.';
+  else if (L4.mode === 'horse') obj = '<b>Du rider!</b> Leta efter tomten eller säcken med den röda osten.';
+  else if (!L4.foundSanta) obj = 'Hitta den <b>stora röda osten</b> som är gömd i en säck. Tomten kan hjälpa dig – lyssna efter bjällror i granskogen!';
+  else obj = 'Tomten väntar i sin släde! <b>Hoppa upp i släden</b> så hjälper han dig leta efter säcken med den röda osten.';
+  if (playerHidden()) obj += '<br><span style="color:#b89cff;font-weight:800">Vivvi är osynlig</span>';
+  $('objective').innerHTML = obj;
+}
+
+// ---------- starting the level ----------
+function startLevel4(char = 'vivvi') {
+  game.level = 4; L3.char = CHARS[char] ? char : 'vivvi';
+  for (const g of [groundG, upG, houseG, gardenG, caveG]) scene.remove(g);
+  for (const e of enemies) { e.mesh.parent && e.mesh.parent.remove(e.mesh); scene.remove(e.bar, e.stars); if (e.laser && e.laser.parent) e.laser.parent.remove(e.laser); }
+  enemies.length = 0;
+  for (const c of cheeses) c.g.parent && c.g.parent.remove(c.g); cheeses.length = 0;
+  for (const pr of projectiles) scene.remove(pr.m); projectiles.length = 0;
+  for (const s of shockwaves) scene.remove(s.m); shockwaves.length = 0;
+  for (const w of waves) scene.remove(w.m); waves.length = 0;
+  cols.length = 0; sniffTarget = null; subQueue.length = 0; subTimer = 0;
+  L2.cars.length = 0; L2.clouds.length = 0; L2.plankton = L2.bird = L2.sirin = L2.pluto = null; L2.bossTimer = -1;
+  Object.assign(game, { cheeseFound: 0, cheeseTotal: 0, blueFound: 0, foes: 0, time: 0, bossStarted: false, won: false, cageOpen: false, gateOpen: true });
+  Object.assign(L3, { waters: [], holes: [], puddles: [], big: null, stamina: 1, stamRest: 0, tired: false, peeCd: 0, peeT: 0, digCd: 0, digT: 0, swimming: false, wasHidden: false, pLight: null });
+  Object.assign(L4, { mode: 'walk', ride: null, horses: [], carrotItems: [], carrots: 0, giants: [], igloos: [], caves: [], santa: null, sack: null, big: null, sackOpen: false, foundSanta: false, heardBells: false, bellT: 0, talkCd: 0, hintCd: 0, fallen: 0, won: false, camp: null });
+  scene.remove(vivvi.root); vivvi = buildPlayer(L3.char); scene.add(vivvi.root);
+  Object.assign(P, { canDouble: true, maxHearts: Math.max(P.maxHearts, 4), lives: Math.max(P.lives, 3), inv: 1, sleep: false, sleepAmt: 0, jumps: 0, flip: 0 });
+  P.hearts = P.maxHearts; P.body.h = CHARS[L3.char].h;
+  snowG.clear(); buildSnowWorld(); scene.add(snowG); setupSnow(); spawnLevel4();
+  P.body.p.copy(L4.startPos).add(new V3(1.5, 0, -1.5)); P.body.vy = 0; P.vel.set(0, 0, 0); P.kb.set(0, 0, 0); P.face = 2.36;
+  game.checkpoint.copy(P.body.p);
+  yaw = P.face + Math.PI; pitch = 0.32; camDist = 2.3; camTarget.copy(P.p);
+  const ch = L3.char;
+  $('bossname').textContent = ''; $('bossbar').hidden = true;
+  $('abSleep').hidden = false; $('abSleep').querySelector('.ic').textContent = ch === 'vivvi' ? 'Göm' : 'Sov'; $('tbSleep').textContent = ch === 'vivvi' ? 'Göm' : 'Sov';
+  $('abJump').querySelector('.key').textContent = 'Mellanslag ×2';
+  $('abBark').querySelector('.ic').textContent = ch === 'plankton' ? 'Fräs' : 'Skäll'; $('tbBark').textContent = ch === 'plankton' ? 'Fräs' : 'Skäll';
+  const sp1 = ch === 'pluto' ? 'Kissa' : ch === 'jack' ? 'Prata' : 'Turbo';
+  $('abSp1').hidden = ch === 'vivvi'; $('abSp2').hidden = ch !== 'pluto'; $('tbSp1').hidden = ch === 'vivvi'; $('tbSp2').hidden = ch !== 'pluto';
+  $('abSp1').querySelector('.ic').textContent = sp1; $('abSp1').querySelector('.key').textContent = ch === 'plankton' ? 'Håll R' : 'R'; $('tbSp1').textContent = sp1;
+  $('stamina').hidden = ch !== 'plankton'; $('abAct').hidden = false; $('tbAct').hidden = true;
+  playSong('snow'); lastHearts = -1; updateHUD();
+  const nm = CHARS[ch].name;
+  if (ch === 'jack') {
+    say('Jack', 'Nu är det jag som ska hitta osten! Jag kan prata, bita jättehårt och till och med bita ner granar!', 4);
+    say('Tips', touch.on ? 'Tryck på Prata för att snacka med snögubbar, hästar och tomten. Bit i en stor julgran för att bita ner den.' : 'Tryck R för att prata med snögubbar, hästar och tomten. Bit (J) i en stor julgran för att bita ner den.', 4.6);
+  } else say(nm, 'Brrr! Vilket vackert snölandskap! Här någonstans är den stora röda osten gömd i en säck.', 3.6);
+  say('Tips', 'Hitta en morot och mata en häst, så kan du rida på den. Lyssna efter bjällror från tomten i granskogen!', 4);
+  say('Tips', 'Se upp för snögubbarna som kastar snöbollar, och för isfladdermössen i isgrottorna.', 3.6);
+}
+
 // ================= CAMERA =================
 const camTarget = new V3().copy(P.p);
 function updateCamera(dt) {
@@ -4145,7 +5201,7 @@ function updateCamera(dt) {
     if (mirrorSpot.mesh) mirrorSpot.mesh.visible = down && camera.position.x < 3 && camera.position.z < 3 && camera.position.y < WH;
   }
   // light follows player
-  const so = game.level === 3 ? L3.sunOff : game.level === 2 ? L2.sunOff : DEF_SUN;
+  const so = game.level === 4 ? L4.sunOff : game.level === 3 ? L3.sunOff : game.level === 2 ? L2.sunOff : DEF_SUN;
   if (game.level === 3 && L3.pLight) L3.pLight.position.set(P.p.x, P.p.y + 1.1, P.p.z);
   sun.position.set(P.p.x + so.x, P.p.y + so.y, P.p.z + so.z); sun.target.position.copy(P.p);
 }
@@ -4164,9 +5220,9 @@ function step(dt, realDt) {
     for (const e of enemies) updateEnemy(e, dt);
     for (let i = enemies.length - 1; i >= 0; i--) if (!enemies[i].alive && enemies[i].dying <= 0) enemies.splice(i, 1);
     updateFx(dt); updateCheese(dt);
-    if (game.level === 3) updateLevel3(dt); else if (game.level === 2) updateLevel2(dt); else updateTriggers(dt);
+    if (game.level === 4) updateLevel4(dt); else if (game.level === 3) updateLevel3(dt); else if (game.level === 2) updateLevel2(dt); else updateTriggers(dt);
     setCd('abBite', Math.max(0, P.biteCd / 0.36)); setCd('abBark', Math.max(0, P.barkCd / 1.3)); setCd('abSniff', Math.max(0, P.sniffCd / 3)); if (touch.on) { $('tbBite').classList.toggle('cooling', P.biteCd > 0); $('tbBark').classList.toggle('cooling', P.barkCd > 0); $('tbSniff').classList.toggle('cooling', P.sniffCd > 0); $('tbSleep').hidden = !P.canDouble; $('tbSleep').classList.toggle('press', P.sleep); } if (game.level >= 2) $('abSleep').classList.toggle('ready', P.sleep);
-    if (game.level === 3) specialCooldowns();
+    if (game.level >= 3) specialCooldowns();
     if (toastTimer > 0) { toastTimer -= realDt; if (toastTimer <= 0) $('toast').classList.remove('show'); }
     if (subTimer > 0) { subTimer -= realDt; if (subTimer <= 0) nextSub(); }
   } else if (game.state === 'menu') {
@@ -4179,8 +5235,8 @@ vivvi.root.position.copy(P.p); vivvi.root.rotation.y = P.face;
 updateHUD();
 requestAnimationFrame(frame);
 // "Försök igen" on level 3 reloads with #bana3: go straight to the character select
-try { if (location.hash === '#bana3') { $('menu').hidden = true; showCharSelect(); } } catch (e) {}
-window.__vivvi = { get hero() { return vivvi; }, sim: (secs) => { for (let i = 0; i < Math.round(secs * 30); i++) step(1 / 30, 1 / 30); }, L2, L3, startLevel2, startLevel3, startBoss3, CHARS, startBoss2, barkBird, doBark, doBite, cols, P, game, enemies, cheeses, teleport: (x, y, z) => P.body.p.set(x, y, z), setYaw: (y, p, d) => { yaw = y; if (p !== undefined) pitch = p; if (d) camDist = d; }, start: () => $('playBtn').click(), get boss() { return boss; }, openGate, killGround: () => enemies.filter(e => e.floor === 0 && e.alive).forEach(e => e.die()) };
+try { if (location.hash === '#bana3') { $('menu').hidden = true; showCharSelect(); } else if (location.hash === '#bana4') { $('menu').hidden = true; showCharSelect4(); } } catch (e) {}
+window.__vivvi = { get hero() { return vivvi; }, sim: (secs) => { for (let i = 0; i < Math.round(secs * 30); i++) step(1 / 30, 1 / 30); }, L2, L3, startLevel2, startLevel3, startLevel4, L4, startBoss3, CHARS, startBoss2, barkBird, doBark, doBite, cols, P, game, enemies, cheeses, teleport: (x, y, z) => P.body.p.set(x, y, z), setYaw: (y, p, d) => { yaw = y; if (p !== undefined) pitch = p; if (d) camDist = d; }, start: () => $('playBtn').click(), get boss() { return boss; }, openGate, killGround: () => enemies.filter(e => e.floor === 0 && e.alive).forEach(e => e.die()) };
 </script>
 
 </body></html>
