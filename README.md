@@ -4,11 +4,13 @@ Små spel byggda med Claude Code.
 
 ## Vivvi räddar Pluto
 
-Ett 3D-äventyr i webbläsaren (Three.js). Den elaka veterinären Doktor Spruta har tagit Pluto, och den modiga pomeranianen Vivvi måste bita, skälla och sniffa sig fram för att rädda honom. Bana 1: Huset. Bana 2: Trädgården. Bana 3: Grottan. Bana 4: Snölandet.
+Ett 3D-äventyr i webbläsaren (Three.js). Den elaka veterinären Doktor Spruta har tagit Pluto, och den modiga pomeranianen Vivvi måste bita, skälla och sniffa sig fram för att rädda honom. Bana 1: Huset. Bana 2: Trädgården. Bana 3: Grottan. Bana 4: Snölandet. Bana 5: Gräsplanen.
 
 I bana 3 väljer man själv hjälte: Vivvi (rullar ihop sig och blir osynlig), Pluto (kissar på fiender och gräver hål de ramlar ner i) eller katten Plankton (turbospring med uthållighetsmätare). Grottan är full av lysande kristaller och har en sjö att simma i. Fiender: klätterspindlar, mullvadar som kastar köttbullar och sju studsbollar med röda ögon. Boss: Jättedammsugaren, som har sugit upp en jättestor ost.
 
 Bana 4 är ett snölandskap med snögubbar som kastar snöbollar, igloos och isgrottor med isfladdermöss, stora julgranar, hästar (mata dem med en morot och rid med X) och tomten med släde och sex renar som hjälper dig leta efter den röda osten i säcken. Den nya hjälten Jack, en husky, kan prata (R) och bita jättehårt – även sönder julgranar.
+
+På bana 5 kommer Vivvi med en stor färja till en gräsplan med en jättestor polsk flagga (inget val av hjälte). När hon går av färjan får hon en klätterrustning som gör att hon kan hoppa extra högt och svinga sig i gyllene ringar (X) mellan grenarna i det stora trädet. I toppen finns nyckeln till dörren i marken, som leder ner till en grotta med farligt grönt vatten, små troll som kikar fram bakom stenarna och en kista med den röda osten. Fiender: en liten blå fågel som försöker putta ner Vivvi, apor som kastar bananer och svarta bananer med huggtänder.
 
 Spela: öppna `vivvi-raddar-pluto/index.html` i en webbläsare (kräver internet för Three.js och typsnitt från CDN). Styrs med tangentbord och mus, eller med pekskärm på mobil.
 
