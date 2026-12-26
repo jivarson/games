@@ -14,6 +14,8 @@ På bana 5 kommer Vivvi med en stor färja till en gräsplan med en jättestor p
 
 Spela: öppna `vivvi-raddar-pluto/index.html` i en webbläsare (kräver internet för Three.js och typsnitt från CDN). Styrs med tangentbord och mus, eller med pekskärm på mobil.
 
+Grafik: `gfx.js` (päls, ljus, skuggor, partiklar och efterbehandling) och `textures.js` (fototexturer, ca 20 MB) måste ligga i samma mapp som `index.html`. Tryck V eller använd knappen i pausmenyn för att välja Auto, Låg, Medel, Hög eller Ultra. Auto sänker kvaliteten om spelet går långsamt. Texturerna och himlarna kommer från Poly Haven (CC0).
+
 ## Ninjago
 
 Ett 3D-fightingspel i tredjeperson (Three.js) mot datorstyrda motståndare. På bana 1 är du den svarta ninjan med katana och slåss mot den vita ninjan i en djungelarena omgiven av bambustaket. Från bana 2 väljer du kämpe (ninja, samuraj, kung fu-munk eller robot) och möter en slumpad motståndare på en slumpad arena: djungel, tempelgård, bergstopp, vulkan, neonstad eller strand, var och en med egen musik. Bäst av tre ronder vinner banan, bottarna blir svårare för varje bana och rekordet för flest vunna banor i rad sparas.
